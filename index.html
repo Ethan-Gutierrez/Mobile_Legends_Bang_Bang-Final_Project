@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Beyond the Win Rate: Understanding the Mobile Legends Meta</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        body {
+            background-color: #101E38;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        header {
+            background-color: #193D70;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .section {
+            background-color: #193D70;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #FFD34E;
+        }
+
+        h2 {
+            color: #FFD34E;
+        }
+
+        h3 {
+            color: #F5D778;
+        }
+
+        p {
+            line-height: 1.7;
+        }
+
+        .main-image {
+            text-align: center;
+            margin: 25px;
+        }
+
+        .main-image img {
+            width: 90%;
+            max-width: 800px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        a {
+            color: #FFD34E;
+        }
+
+        a:hover {
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Beyond the Win Rate: Understanding the Mobile Legends Meta</h1>
+
+        <p>A Data Journalism Project on Mobile Legends: Bang Bang</p>
+
+        <p>Analyzing Hero Performance, Popularity, and the Current Meta</p>
+
+    </header>
+
+
+    <div class="container">
+
+
+        <div class="main-image">
+
+            <img
+                src="https://th.bing.com/th/id/OIP.4wXOoPSTwyyVILm8xL2pZwHaEK?w=288&h=165&c=7&r=0&o=7&pid=1.7&rm=3"
+                alt="Mobile Legends Bang Bang promotional image">
+
+        </div>
+
+
+        <div class="section" id="introduction">
+
+            <h2>Introduction</h2>
+
+            <p>
+                In competitive multiplayer games, choosing the right
+                character can sometimes be just as important as knowing
+                how to play the game itself. This is especially true in
+                Mobile Legends: Bang Bang (MLBB), a multiplayer online
+                battle arena (MOBA) game where two teams compete against
+                each other using heroes with unique abilities, strengths,
+                and weaknesses. With more than a hundred heroes available,
+                players must constantly adapt to balance changes, new
+                updates, and evolving strategies. Some heroes become
+                highly sought after, others are frequently banned before
+                a match even begins, and some seem to disappear from
+                competitive play altogether. But an interesting question
+                emerges when looking at these trends: Are the most popular
+                heroes actually the strongest, or is there more to the
+                Mobile Legends meta than simply winning games?
+            </p>
+
+            <p>
+                A common way to evaluate a hero's performance is through
+                win rate, which measures how frequently a hero wins their
+                matches. However, win rate alone may not provide a
+                complete picture of a hero's position in the current
+                meta. Pick rates and ban rates can reveal additional
+                information about how frequently players select or
+                prevent others from using particular heroes. A hero
+                might not have the highest win rate but could still be
+                considered highly influential because of how frequently
+                players choose to ban them.
+            </p>
+
+            <p>
+                To explore this question, this project examines
+                statistics from 133 Mobile Legends heroes using data
+                collected from the game's official API on October 25,
+                2026. The analysis focuses on three main statistics:
+                pick rate, win rate, and ban rate, along with a
+                calculated measurement known as the META Score.
+                By comparing these values and examining the
+                relationships between them, this project investigates
+                what makes certain heroes stand out from the rest.
+            </p>
+
+        </div>
+
+
+        <div class="section" id="background">
+
+            <h2>Background: Understanding Mobile Legends</h2>
+
+            <h3>What Is Mobile Legends: Bang Bang?</h3>
+
+            <h3>How Does the Game Work?</h3>
+
+            <h3>What Is the Meta and Why Does It Matter?</h3>
+
+            <h3>Hero Selection, Bans, and Seasonal Updates</h3>
+
+        </div>
+
+
+        <div class="section" id="data">
+
+            <h2>The Numbers Behind the Meta</h2>
+
+            <h3>Understanding the Dataset</h3>
+
+            <h3>Pick Rate, Win Rate, and Ban Rate</h3>
+
+            <h3>What Is the META Score?</h3>
+
+            <h3>How the Data Was Collected and Cleaned</h3>
+
+        </div>
+
+
+        <div class="section" id="visualization1">
+
+            <h2>Visualization 1: Win Rate vs. META Score</h2>
+
+            <p>
+                This scatterplot examines the relationship between
+                hero win rates and META Scores across the dataset.
+            </p>
+
+            <iframe
+                title="Mobile Legends: Bang Bang, Meta Score and Win Rate Correlation"
+                aria-label="Scatter Plot"
+                id="datawrapper-chart-HaqwT"
+                src="https://datawrapper.dwcdn.net/HaqwT/1/"
+                scrolling="no"
+                frameborder="0"
+                style="border: none;"
+                width="100%"
+                height="518">
+            </iframe>
+
+            <h3>What Does the Graph Reveal?</h3>
+
+            <h3>Obsidia, Eudora, and Belerick: Three Interesting Examples</h3>
+
+            <h3>Why a High META Score Does Not Always Mean a High Win Rate</h3>
+
+        </div>
+
+
+        <div class="section" id="visualization2">
+
+            <h2>Visualization 2: Hero Popularity and Ban Rates</h2>
+
+            <h3>Which Heroes Are Picked Most Frequently?</h3>
+
+            <h3>Which Heroes Are Banned Most Frequently?</h3>
+
+            <h3>Does Popularity Reflect Hero Strength?</h3>
+
+            <!-- Future visualization will go here. -->
+
+        </div>
+
+
+        <div class="section" id="visualization3">
+
+            <h2>Visualization 3: Comparing Hero Performance</h2>
+
+            <h3>Identifying the Strongest Overall Heroes</h3>
+
+            <h3>Comparing Multiple Statistics</h3>
+
+            <h3>What Makes a Hero Stand Out in the Current Meta?</h3>
+
+            <!-- Future visualization will go here. -->
+
+        </div>
+
+        <div class="section" id="conclusion">
+
+            <h2>Conclusion: What Actually Makes a Hero Strong?</h2>
+
+            <h3>Key Findings</h3>
+
+            <h3>What the Numbers Tell Us About the Meta</h3>
+
+            <h3>Final Thoughts</h3>
+
+        </div>
+
+
+        <div class="section" id="sources">
+
+            <h2>Sources and References</h2>
+
+            <p>
+                1. <a href="https://www.mobilelegends.com/rank"
+                target="_blank">
+                Mobile Legends Official Hero Rankings</a>
+            </p>
+
+            <p>
+                2. <a href="https://www.youtube.com/watch?v=9gcUzd7qFig"
+                target="_blank">
+                Kazuki Official - Mobile Legends Beginner Guide 2026</a>
+            </p>
+
+            <p>
+                3. <a href="https://www.youtube.com/watch?v=tYIg66gTR38"
+                target="_blank">
+                Elgin - Which MLBB Role Should You Play?</a>
+            </p>
+
+            <p>
+                4. <a href="https://mlbbhub.com/statistics"
+                target="_blank">
+                MLBB Hub - Hero Statistics</a>
+            </p>
+
+            <p>
+                5. <a href="https://mlbb-stats.com/"
+                target="_blank">
+                MLBB Stats - Hero Rankings and Statistics</a>
+            </p>
+
+            <p>
+                6. <a href="https://www.mlbbadvisor.com/"
+                target="_blank">
+                MLBB Meta Advisor - Hero Tier Lists and Patch Analysis</a>
+            </p>
+
+            <p>
+                7. <a href="https://www.kaggle.com/datasets/ireddragonicy/mlbb-ranking?select=mlbb_api_ranking.csv"
+                target="_blank">
+                Kaggle - MLBB Ranking: Heroes and Gameplay Insights</a>
+            </p>
+
+            <p>
+                8. <a href="https://datawrapper.dwcdn.net/HaqwT/1/"
+                target="_blank">
+                Datawrapper - META Score and Win Rate Correlation</a>
+            </p>
+
+        </div>
+
+
+    </div>
+
+</body>
+
+</html>
