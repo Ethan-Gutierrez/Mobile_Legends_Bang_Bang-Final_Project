@@ -1,16 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <title>Beyond the Win Rate: Understanding the Mobile Legends Meta</title>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
-
         body {
             background-color: #101E38;
             color: white;
@@ -21,12 +17,12 @@
         header {
             background-color: #193D70;
             text-align: center;
-            padding: 40px;
+            padding: 35px 20px;
         }
 
         .container {
             width: 90%;
-            max-width: 1000px;
+            max-width: 960px;
             margin: 30px auto;
         }
 
@@ -35,34 +31,94 @@
             padding: 25px;
             margin-bottom: 25px;
             border-radius: 10px;
+            overflow: hidden; /* Keeps floated charts neatly inside the blue card */
         }
 
-        h1 {
-            color: #FFD34E;
-        }
-
-        h2 {
+        h1, h2 {
             color: #FFD34E;
         }
 
         h3 {
             color: #F5D778;
+            margin-top: 22px;
         }
 
         p {
             line-height: 1.7;
         }
 
+        /* Crisp, Compact Top Banner */
         .main-image {
             text-align: center;
-            margin: 25px;
+            margin: 20px auto;
         }
 
         .main-image img {
-            width: 90%;
-            max-width: 800px;
+            width: 100%;
+            max-width: 550px;
             height: auto;
             border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Quarter-Page Floated Chart Box */
+        .chart-box {
+            float: right;
+            width: 46%;
+            min-width: 300px;
+            background-color: white;
+            padding: 12px;
+            margin: 5px 0 15px 22px;
+            border-radius: 10px;
+        }
+
+        /* Formula Callout Box */
+        .formula-box {
+            background-color: #101E38;
+            border-left: 4px solid #FFD34E;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 6px;
+            font-family: "Courier New", monospace;
+            font-size: 16px;
+            color: #FFD34E;
+        }
+
+        /* 3-Column Even Row for Hero Portraits */
+        .hero-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 20px 0;
+            clear: both; /* Places the row cleanly below any floated chart */
+        }
+
+        .hero-card {
+            background-color: #101E38;
+            border-radius: 8px;
+            padding: 12px;
+            width: 31%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .hero-card img {
+            width: 100%;
+            height: 180px; /* Forces all 3 images to be the exact same height */
+            object-fit: cover; /* Crops cleanly without stretching faces */
+            object-position: top; /* Keeps hero heads/faces in frame */
+            border-radius: 6px;
+        }
+
+        .hero-card h4 {
+            color: #FFD34E;
+            margin: 10px 0 6px 0;
+        }
+
+        .hero-card p {
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
         }
 
         a {
@@ -73,126 +129,126 @@
             color: white;
         }
 
+        /* Stacks cleanly on mobile screens */
+        @media (max-width: 700px) {
+            .chart-box {
+                float: none;
+                width: 94%;
+                margin: 15px auto;
+            }
+            .hero-row {
+                flex-direction: column;
+            }
+            .hero-card {
+                width: 100%;
+            }
+        }
     </style>
-
 </head>
 
 <body>
 
     <header>
-
         <h1>Beyond the Win Rate: Understanding the Mobile Legends Meta</h1>
-
         <p>A Data Journalism Project on Mobile Legends: Bang Bang</p>
-
         <p>Analyzing Hero Performance, Popularity, and the Current Meta</p>
-
     </header>
-
 
     <div class="container">
 
-
+        <!-- NEW HIGH-RES BANNER IMAGE -->
         <div class="main-image">
-
             <img
-                src="https://th.bing.com/th/id/OIP.4wXOoPSTwyyVILm8xL2pZwHaEK?w=288&h=165&c=7&r=0&o=7&pid=1.7&rm=3"
-                alt="Mobile Legends Bang Bang promotional image">
-
+                src="https://wallpaperaccess.com/full/1101006.png"
+                alt="Mobile Legends Bang Bang heroes artwork">
         </div>
 
-
+        <!-- INTRODUCTION -->
         <div class="section" id="introduction">
-
             <h2>Introduction</h2>
 
             <p>
-                In competitive multiplayer games, choosing the right
-                character can sometimes be just as important as knowing
-                how to play the game itself. This is especially true in
-                Mobile Legends: Bang Bang (MLBB), a multiplayer online
-                battle arena (MOBA) game where two teams compete against
-                each other using heroes with unique abilities, strengths,
-                and weaknesses. With more than a hundred heroes available,
-                players must constantly adapt to balance changes, new
-                updates, and evolving strategies. Some heroes become
-                highly sought after, others are frequently banned before
-                a match even begins, and some seem to disappear from
-                competitive play altogether. But an interesting question
-                emerges when looking at these trends: Are the most popular
-                heroes actually the strongest, or is there more to the
-                Mobile Legends meta than simply winning games?
+                In competitive multiplayer games, choosing the right character can sometimes be just as important as knowing how to play the game itself. This is especially true in Mobile Legends: Bang Bang (MLBB), a multiplayer online battle arena (MOBA) game where two teams compete against each other using heroes with unique abilities, strengths, and weaknesses. With more than a hundred heroes available, players must constantly adapt to balance changes, new updates, and evolving strategies. Some heroes become highly sought after, others are frequently banned before a match even begins, and some seem to disappear from competitive play altogether. But an interesting question emerges when looking at these trends: Are the most popular heroes actually the strongest, or is there more to the Mobile Legends meta than simply winning games?
             </p>
 
             <p>
-                A common way to evaluate a hero's performance is through
-                win rate, which measures how frequently a hero wins their
-                matches. However, win rate alone may not provide a
-                complete picture of a hero's position in the current
-                meta. Pick rates and ban rates can reveal additional
-                information about how frequently players select or
-                prevent others from using particular heroes. A hero
-                might not have the highest win rate but could still be
-                considered highly influential because of how frequently
-                players choose to ban them.
+                A common way to evaluate a hero's performance is through win rate, which measures how frequently a hero wins their matches. However, win rate alone may not provide a complete picture of a hero's position in the current meta. Pick rates and ban rates can reveal additional information about how frequently players select or prevent others from using particular heroes. A hero might not have the highest win rate but could still be considered highly influential because of how frequently players choose to ban them.
             </p>
 
             <p>
-                To explore this question, this project examines
-                statistics from 133 Mobile Legends heroes using data
-                collected from the game's official API on October 25,
-                2026. The analysis focuses on three main statistics:
-                pick rate, win rate, and ban rate, along with a
-                calculated measurement known as the META Score.
-                By comparing these values and examining the
-                relationships between them, this project investigates
-                what makes certain heroes stand out from the rest.
+                To explore this question, this project examines statistics from 133 Mobile Legends heroes using data collected from the game's official API on October 25, 2026. The analysis focuses on three main statistics: pick rate, win rate, and ban rate, along with a calculated measurement known as the META Score. By comparing these values and examining the relationships between them, this project investigates what makes certain heroes stand out from the rest.
             </p>
-
         </div>
 
-
+        <!-- BACKGROUND -->
         <div class="section" id="background">
-
             <h2>Background: Understanding Mobile Legends</h2>
 
             <h3>What Is Mobile Legends: Bang Bang?</h3>
+            <p>
+                Released in 2016 by Moonton, <em>Mobile Legends: Bang Bang</em> is one of the world's most popular mobile esports titles. It belongs to the <strong>MOBA (Multiplayer Online Battle Arena)</strong> genre—a style of strategy game similar to <em>League of Legends</em> or <em>Dota 2</em>, but streamlined for smartphones. Instead of controlling an entire army, each player controls a single fantasy character, called a "hero," with distinct combat abilities.
+            </p>
 
             <h3>How Does the Game Work?</h3>
+            <p>
+                Every standard match pits two teams of five players against each other on a symmetrical map divided into three paths, or "lanes." The objective is straightforward: work together to destroy the opposing team's fortified base while defending your own. As outlined in <a href="https://www.youtube.com/watch?v=9gcUzd7qFig" target="_blank">Kazuki Official's beginner guide</a> and <a href="https://www.youtube.com/watch?v=tYIg66gTR38" target="_blank">Elgin's role breakdown</a>, success depends on team composition. A balanced squad typically combines durable frontline Tanks, high-damage Marksmen and Mages, agile Assassins, and healing Supports.
+            </p>
 
             <h3>What Is the Meta and Why Does It Matter?</h3>
+            <p>
+                In competitive gaming, <strong>the meta</strong> (short for <em>metagame</em>, or "most effective tactics available") refers to the unwritten consensus among players about which characters and strategies give the highest chance of winning at a given moment. Because developers regularly release software updates—"patches"—that strengthen ("buff") weak heroes or weaken ("nerf") overpowered ones, the meta is constantly shifting. Understanding the meta helps players predict which heroes will dominate ranked matches and professional tournaments.
+            </p>
 
             <h3>Hero Selection, Bans, and Seasonal Updates</h3>
-
+            <p>
+                Before a competitive match begins, teams enter a "draft phase." During this phase, each team is allowed to <strong>ban</strong> specific heroes, locking those characters out so nobody can play them in that match. Once bans are finished, players take turns picking from the remaining roster of 133 heroes, with no duplicate heroes allowed across the two teams. Because players only waste a ban on a character they genuinely fear facing, ban rates serve as a direct barometer of player perception.
+            </p>
         </div>
 
-
+        <!-- THE NUMBERS BEHIND THE META -->
         <div class="section" id="data">
-
             <h2>The Numbers Behind the Meta</h2>
 
             <h3>Understanding the Dataset</h3>
-
-            <h3>Pick Rate, Win Rate, and Ban Rate</h3>
-
-            <h3>What Is the META Score?</h3>
-
-            <h3>How the Data Was Collected and Cleaned</h3>
-
-        </div>
-
-
-        <div class="section" id="visualization1">
-
-            <h2>Visualization 1: Win Rate vs. META Score</h2>
-
             <p>
-                This scatterplot examines the relationship between
-                hero win rates and META Scores across the dataset.
+                To move beyond player rumors and tier-list opinions, this analysis uses live ranked match data from the <a href="https://www.mobilelegends.com/rank" target="_blank">Official Mobile Legends Hero Rankings</a> alongside historical tracking records compiled via <a href="https://www.kaggle.com/datasets/ireddragonicy/mlbb-ranking?select=mlbb_api_ranking.csv" target="_blank">Kaggle's MLBB API dataset</a> and <a href="https://mlbbhub.com/statistics" target="_blank">MLBB Hub</a>. Every row in the cleaned dataset represents one of the 133 playable heroes in the game.
             </p>
 
-            <div style="background-color: white; padding: 15px; border-radius: 10px;">
+            <h3>Pick Rate, Win Rate, and Ban Rate</h3>
+            <p>
+                Three core percentages form the foundation of MOBA data analysis:
+            </p>
+            <p>
+                <strong>Win Rate:</strong> The percentage of matches a hero wins when they are played. Because every match has one winning team and one losing team, the average win rate hovers near 50%. Even a 53% or 54% win rate is considered remarkably strong across thousands of games.<br>
+                <strong>Pick Rate:</strong> The percentage of all matches in which a hero is selected by a player. High pick rates indicate popularity, ease of use, or versatility.<br>
+                <strong>Ban Rate:</strong> The percentage of matches in which players choose to remove a hero during the pre-game draft. A high ban rate means the community views a hero as frustrating or unfair to play against.
+            </p>
 
+            <h3>What Is the META Score?</h3>
+            <p>
+                Looking at win rate, pick rate, and ban rate separately can be misleading. A niche hero might have a 55% win rate simply because only a tiny handful of dedicated experts ever play them. Conversely, a trendy hero might have a massive pick rate while losing more than half their games. To capture a hero's true overall impact on the game, this project uses a composite metric called the <strong>META Score</strong>, calculated as:
+            </p>
+
+            <div class="formula-box">
+                META Score = ((Win Rate &minus; 45) &times; Pick Rate) + (Ban Rate &times; 0.5)
+            </div>
+
+            <p>
+                This formula balances performance with community pressure. Subtracting 45 from a hero's win rate establishes a baseline so that heroes winning above 45% gain positive momentum multiplied by how often they actually appear in matches (Pick Rate). Adding half of the Ban Rate ensures that dominant heroes—the ones so feared that players rarely even allow them into a match—still receive credit for shaping the competitive environment.
+            </p>
+
+            <h3>How the Data Was Collected and Cleaned</h3>
+            <p>
+                Raw API exports from third-party trackers such as <a href="https://mlbb-stats.com/" target="_blank">MLBB Stats</a> and <a href="https://www.mlbbadvisor.com/" target="_blank">MLBB Meta Advisor</a> often include duplicate entries across different skill brackets and unformatted percentage strings. During data cleaning, percentage symbols were stripped into numeric values, incomplete test-server entries were removed, and the META Score column was computed across all 133 active heroes before importing into <a href="https://datawrapper.dwcdn.net/HaqwT/1/" target="_blank">Datawrapper</a>.
+            </p>
+        </div>
+
+        <!-- VISUALIZATION 1 -->
+        <div class="section" id="visualization1">
+            <h2>Visualization 1: Win Rate vs. META Score</h2>
+
+            <!-- QUARTER-PAGE FLOATED CHART -->
+            <div class="chart-box">
                 <iframe
                     title="Mobile Legends: Bang Bang, Meta Score and Win Rate Correlation"
                     aria-label="Scatter Plot"
@@ -201,116 +257,108 @@
                     scrolling="no"
                     frameborder="0"
                     style="border: none; width: 100%;"
-                    height="518">
+                    height="360">
                 </iframe>
-
             </div>
 
+            <p>
+                This scatterplot examines the relationship between hero win rates (horizontal axis) and calculated META Scores (vertical axis) across all 133 heroes in the dataset.
+            </p>
+
             <h3>What Does the Graph Reveal?</h3>
+            <p>
+                At first glance, one might assume that the heroes with the highest win rates would automatically sit at the top of the chart. Instead, the data clusters heavily near the bottom between a 47% and 53% win rate, while a select group of outliers shoots dramatically upward in META Score. In other words, winning slightly more than half your games is not enough to define the meta—true meta dominance requires high pick or ban pressure.
+            </p>
 
             <h3>Obsidia, Eudora, and Belerick: Three Interesting Examples</h3>
+            <p>
+                Looking closely at individual data points reveals three distinct ways heroes interact with the meta:
+            </p>
+
+            <!-- 3-HERO EVEN ROW -->
+            <div class="hero-row">
+                <div class="hero-card">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.krzJrSxMgWWoiNNPCGpNKAAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Obsidia">
+                    <h4>Obsidia</h4>
+                    <p><strong>The High-Pressure Threat:</strong> Obsidia commands massive attention in drafts, demonstrating how high ban and pick rates propel a hero's META Score upward even when opponents actively counter-strategize against her.</p>
+                </div>
+
+                <div class="hero-card">
+                    <img src="https://liquipedia.net/commons/images/thumb/9/92/Eudora_infobox.jpg/600px-Eudora_infobox.jpg" alt="Eudora">
+                    <h4>Eudora</h4>
+                    <p><strong>The Popular Starter Mage:</strong> Accessible to casual players and straightforward to play, Eudora maintains steady visibility in standard matches without warping high-level bans.</p>
+                </div>
+
+                <div class="hero-card">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.laJILH9QnDV0Z4uEku9LDwAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Belerick">
+                    <h4>Belerick</h4>
+                    <p><strong>The Quiet Specialist:</strong> Rarely banned and less flashy than damage dealers, Belerick thrives in specific team matchups where his defensive durability quietly secures wins.</p>
+                </div>
+            </div>
 
             <h3>Why a High META Score Does Not Always Mean a High Win Rate</h3>
-
+            <p>
+                When a hero becomes famous as "overpowered," two things happen immediately: less experienced players rush to pick them, and enemy teams build their entire strategy around shutting them down. Both effects pull the hero's raw win rate back toward 50%. The META Score captures what raw win rate misses—how much a single hero forces all ten players in a lobby to adapt before the match even starts.
+            </p>
         </div>
 
-
+        <!-- VISUALIZATION 2 -->
         <div class="section" id="visualization2">
-
             <h2>Visualization 2: Hero Popularity and Ban Rates</h2>
 
             <h3>Which Heroes Are Picked Most Frequently?</h3>
+            <p>[Add your second Datawrapper chart using &lt;div class="chart-box"&gt; and write your analysis of pick rates here.]</p>
 
             <h3>Which Heroes Are Banned Most Frequently?</h3>
+            <p>[Discuss which heroes dominate the ban phase and why players fear facing them.]</p>
 
             <h3>Does Popularity Reflect Hero Strength?</h3>
-
+            <p>[Compare casual popularity vs. competitive effectiveness.]</p>
         </div>
 
-
+        <!-- VISUALIZATION 3 -->
         <div class="section" id="visualization3">
-
             <h2>Visualization 3: Comparing Hero Performance</h2>
 
             <h3>Identifying the Strongest Overall Heroes</h3>
+            <p>[Add your third Datawrapper chart using &lt;div class="chart-box"&gt; and highlight top performers.]</p>
 
             <h3>Comparing Multiple Statistics</h3>
+            <p>[Explain how combining win, pick, and ban metrics separates balanced heroes from meta outliers.]</p>
 
             <h3>What Makes a Hero Stand Out in the Current Meta?</h3>
-
+            <p>[Tie back to roles, seasonal patches, or pro play trends.]</p>
         </div>
 
-
+        <!-- CONCLUSION -->
         <div class="section" id="conclusion">
-
             <h2>Conclusion: What Actually Makes a Hero Strong?</h2>
 
             <h3>Key Findings</h3>
+            <p>[Summarize your 3 main takeaways from the charts.]</p>
 
             <h3>What the Numbers Tell Us About the Meta</h3>
+            <p>[Reflect on the gap between player perception (bans/picks) and actual match outcomes (win rates).]</p>
 
             <h3>Final Thoughts</h3>
-
+            <p>[Wrap up with why understanding data behind competitive games matters.]</p>
         </div>
 
-
+        <!-- SOURCES -->
         <div class="section" id="sources">
-
             <h2>Sources and References</h2>
 
-            <p>
-                1. <a href="https://www.mobilelegends.com/rank"
-                target="_blank">
-                Mobile Legends Official Hero Rankings</a>
-            </p>
-
-            <p>
-                2. <a href="https://www.youtube.com/watch?v=9gcUzd7qFig"
-                target="_blank">
-                Kazuki Official - Mobile Legends Beginner Guide 2026</a>
-            </p>
-
-            <p>
-                3. <a href="https://www.youtube.com/watch?v=tYIg66gTR38"
-                target="_blank">
-                Elgin - Which MLBB Role Should You Play?</a>
-            </p>
-
-            <p>
-                4. <a href="https://mlbbhub.com/statistics"
-                target="_blank">
-                MLBB Hub - Hero Statistics</a>
-            </p>
-
-            <p>
-                5. <a href="https://mlbb-stats.com/"
-                target="_blank">
-                MLBB Stats - Hero Rankings and Statistics</a>
-            </p>
-
-            <p>
-                6. <a href="https://www.mlbbadvisor.com/"
-                target="_blank">
-                MLBB Meta Advisor - Hero Tier Lists and Patch Analysis</a>
-            </p>
-
-            <p>
-                7. <a href="https://www.kaggle.com/datasets/ireddragonicy/mlbb-ranking?select=mlbb_api_ranking.csv"
-                target="_blank">
-                Kaggle - MLBB Ranking: Heroes and Gameplay Insights</a>
-            </p>
-
-            <p>
-                8. <a href="https://datawrapper.dwcdn.net/HaqwT/1/"
-                target="_blank">
-                Datawrapper - META Score and Win Rate Correlation</a>
-            </p>
-
+            <p>1. <a href="https://www.mobilelegends.com/rank" target="_blank">Mobile Legends Official Hero Rankings</a></p>
+            <p>2. <a href="https://www.youtube.com/watch?v=9gcUzd7qFig" target="_blank">Kazuki Official - Mobile Legends Beginner Guide 2026</a></p>
+            <p>3. <a href="https://www.youtube.com/watch?v=tYIg66gTR38" target="_blank">Elgin - Which MLBB Role Should You Play?</a></p>
+            <p>4. <a href="https://mlbbhub.com/statistics" target="_blank">MLBB Hub - Hero Statistics</a></p>
+            <p>5. <a href="https://mlbb-stats.com/" target="_blank">MLBB Stats - Hero Rankings and Statistics</a></p>
+            <p>6. <a href="https://www.mlbbadvisor.com/" target="_blank">MLBB Meta Advisor - Hero Tier Lists and Patch Analysis</a></p>
+            <p>7. <a href="https://www.kaggle.com/datasets/ireddragonicy/mlbb-ranking?select=mlbb_api_ranking.csv" target="_blank">Kaggle - MLBB Ranking: Heroes and Gameplay Insights</a></p>
+            <p>8. <a href="https://datawrapper.dwcdn.net/HaqwT/1/" target="_blank">Datawrapper - META Score and Win Rate Correlation</a></p>
         </div>
-
 
     </div>
 
 </body>
-
 </html>
