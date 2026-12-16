@@ -70,9 +70,9 @@ footer{text-align:center;color:#c7d4e5;font-size:.85rem;padding:10px 0 30px}
 
   <section class="section" id="intro">
     <h2>The Battle Begins: Choosing the Right Hero</h2>
-    <p class="lead">In Mobile Legends: Bang Bang, choosing a hero can shape a match before the first minion appears. With more than a hundred heroes available, players must weigh damage, survivability, team roles, and the possibility that an opponent will ban their preferred pick. The obvious question is whether the heroes who win the most are also the heroes players should fear or choose the most.</p>
+    <p class="lead">In Mobile Legends: Bang Bang, choosing a hero can shape a match before the first minion appears. With more than a hundred heroes available, players must weigh damage, survivability, team roles, and the possibility that an opponent will ban their preferred pick. The obvious question is whether the heroes who win the most are also the heroes players should fear-or choose-the most.</p>
     <p>Win rate offers one answer, but not the whole story. Pick rate shows which heroes players select, while ban rate reveals which heroes teams would rather keep out of the match. These measures can point in different directions. A hero can win consistently but rarely appear, or attract bans even when their win rate is not the highest.</p>
-    <p>This project examines statistics for 133 heroes from a ranked-data snapshot collected on <strong>October 25, 2026</strong>. It compares win rate, pick rate, and ban rate, then combines them into a custom measure called the META Score. The goal is not to declare one universally best hero. It is to understand why different heroes attract attention and what those numbers can tell players making their next pick.</p>
+    <p>This project examines statistics for 133 heroes from a ranked-data snapshot collected on <strong>October 25, 2026</strong>. It compares win rate, pick rate, and ban rate, then combines them into a custom measure called the META Score. The goal is not to declare one universally best hero. It is to understand why different heroes attract attention-and what those numbers can tell players making their next pick.</p>
     <p>New players can start with <a href="https://www.youtube.com/watch?v=9gcUzd7qFig" target="_blank" rel="noopener">Kazuki Official’s Mobile Legends beginner guide</a>, which introduces the basic flow of the game.</p>
   </section>
 
@@ -88,13 +88,13 @@ footer{text-align:center;color:#c7d4e5;font-size:.85rem;padding:10px 0 30px}
       <li><strong>Support:</strong> helps allies through healing, shields, buffs, vision, or crowd control.</li>
     </ul>
     <p>Some heroes have more than one listed role, and their exact job can change with the team composition. A Google Play guide to <a href="https://play.google.com/store/apps/editorial?hl=en_US&amp;id=mc_editorialevergreen_post_install_mobile_legends_roles_fcp" target="_blank" rel="noopener">MLBB hero roles</a> provides a useful overview.</p>
-    <p>The <strong>meta</strong>, short for metagame, describes the strategies and hero choices that players believe give them the best chance to win at a particular time. It is not fixed. Developers can strengthen a hero with a buff, reduce a hero’s power with a nerf, or rework abilities altogether. Players then adapt their picks, bans, and team compositions.</p>
+    <p>The <strong>meta</strong>-short for metagame-describes the strategies and hero choices that players believe give them the best chance to win at a particular time. It is not fixed. Developers can strengthen a hero with a buff, reduce a hero’s power with a nerf, or rework abilities altogether. Players then adapt their picks, bans, and team compositions.</p>
     <p>During the draft phase, teams ban selected heroes before choosing their own. A high ban rate can therefore signal that players see a hero as disruptive, difficult to counter, or simply too dangerous to leave available. It measures draft pressure, not guaranteed match success.</p>
   </section>
 
   <section class="section" id="featured-heroes">
     <h2>Meet the Featured Heroes</h2>
-    <p>Before comparing their statistics, it helps to understand what each hero brings to a team. Difficulty and speed below are practical, relative descriptions of their kits, not official ratings. Range refers to their usual basic-attack or engagement distance, since some skills can reach farther.</p>
+    <p>Before comparing their statistics, it helps to understand what each hero brings to a team. Difficulty and speed below are practical, relative descriptions of their kits-not official ratings. Range refers to their usual basic-attack or engagement distance, since some skills can reach farther.</p>
     <div class="hero-grid">
       <article class="hero-profile">
         <img src="https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_29fa60e268304ff61fce131a158e0ad2.png" alt="Belerick hero artwork">
@@ -137,8 +137,8 @@ footer{text-align:center;color:#c7d4e5;font-size:.85rem;padding:10px 0 30px}
 
   <section class="section" id="method">
     <h2>What the Numbers Measure</h2>
-    <p>The dataset contains one row for each of 133 heroes. The snapshot was collected on October 25, 2026, and represents a particular moment in ranked play, not a live ranking and not a record of every match ever played. The Kaggle citation identifies <strong>Mohammad Farid Hendianto</strong> as the dataset author; the account slug in the URL is not the author credit.</p>
-    <p><strong>Win rate</strong> is the percentage of matches won when a hero is played. <strong>Pick rate</strong> measures how often players select that hero. <strong>Ban rate</strong> measures how often the hero is removed during drafting. Pick and ban rates can reflect popularity, perceived threat, role needs, and player habits, not just raw power.</p>
+    <p>The dataset contains one row for each of 133 heroes. The snapshot was collected on October 25, 2026, and represents a particular moment in ranked play-not a live ranking and not a record of every match ever played. The Kaggle citation identifies <strong>Mohammad Farid Hendianto</strong> as the dataset author; the account slug in the URL is not the author credit.</p>
+    <p><strong>Win rate</strong> is the percentage of matches won when a hero is played. <strong>Pick rate</strong> measures how often players select that hero. <strong>Ban rate</strong> measures how often the hero is removed during drafting. Pick and ban rates can reflect popularity, perceived threat, role needs, and player habits-not just raw power.</p>
     <h3>A custom measure: the META Score</h3>
     <p>To compare these dimensions, this project calculates a META Score using the following formula:</p>
     <div class="formula">META Score = (Win Rate − 45) × Pick Rate + (0.5 × Ban Rate)</div>
@@ -155,9 +155,9 @@ footer{text-align:center;color:#c7d4e5;font-size:.85rem;padding:10px 0 30px}
     <div class="bar-row"><span>Masha</span><div class="bar-track"><div class="bar" style="width:60.84%"></div></div><strong>60.84%</strong></div>
     <div class="bar-row"><span>Obsidia</span><div class="bar-track"><div class="bar" style="width:53.49%"></div></div><strong>53.49%</strong></div>
     <div class="bar-row"><span>Belerick</span><div class="bar-track"><div class="bar" style="width:52.05%"></div></div><strong>52.05%</strong></div>
-    <div class="bar-row"><span>Hirara</span><div class="bar-track"><div class="bar" style="width:49.86%"></div></div><strong>49.86%</strong></div>
     <div class="bar-row"><span>Eudora</span><div class="bar-track"><div class="bar" style="width:50.66%"></div></div><strong>50.66%</strong></div>
     <div class="bar-row"><span>Miya</span><div class="bar-track"><div class="bar" style="width:49.71%"></div></div><strong>49.71%</strong></div>
+    <div class="bar-row"><span>Hirara</span><div class="bar-track"><div class="bar" style="width:49.86%"></div></div><strong>49.86%</strong></div>
     <p class="small">Bars are scaled to a 0-100% range. This compact comparison is a project-made visualization, not a Datawrapper chart.</p>
   </section>
 
@@ -168,7 +168,7 @@ footer{text-align:center;color:#c7d4e5;font-size:.85rem;padding:10px 0 30px}
       <p class="chart-caption">Pick rate plotted against META Score.</p>
     </div>
     <p>Pick rate offers a window into player behavior. Some heroes are selected because they are flexible, familiar, easy to learn, or popular in the current conversation around the game. Others may be powerful but require more practice, a specific team composition, or a favorable matchup.</p>
-    <p>Obsidia has the highest pick rate in this snapshot at 2.51%, narrowly ahead of Hanabi at 2.49% and Miya at 2.42%. Obsidia also has a 53.49% win rate and a META Score of 40.28. Her position suggests that popularity and strong performance can overlap, but one does not automatically explain the other.</p>
+    <p>Obsidia has the highest pick rate in this snapshot at 2.51%, narrowly ahead of Hanabi at 2.49% and Miya at 2.42%. Obsidia also has a 53.49% win rate and a META Score of 40.28. Her position suggests that popularity and strong performance can overlap-but one does not automatically explain the other.</p>
     <div class="clear"></div>
     <div class="hero-advice">
       <h3>A practical reminder: choose a hero you can play well</h3>
@@ -258,6 +258,8 @@ footer{text-align:center;color:#c7d4e5;font-size:.85rem;padding:10px 0 30px}
     <h2>What Should Players Actually Look For?</h2>
     <p>The October 25 data points to three practical lessons. First, do not judge a hero by win rate alone: Masha’s high win rate and low pick rate tell a different story from Obsidia’s high pick rate and strong overall score. Second, pay attention to bans: Belerick and Eudora show how a hero can exert draft pressure even without leading the win-rate rankings. Third, choose a hero that fits the role your team needs and that you can execute consistently.</p>
     <p>For players trying to improve, the best decision is not always to copy the most-banned or highest-scoring hero. Learn a small pool of heroes, understand their strengths and weaknesses, and consider how they fit the team. Statistics can help narrow the choices, but practice and teamwork determine what happens once the match begins.</p>
+    <p>I also found an interesting piece of advice inside the game itself. One in-game loading tip says, “Hit a wall in ranked? try practicing less-used heros in classic mode. It might help you with your climb.” I could not find this exact wording published online, so I tracked it down myself by entering the game, starting a match, and scrolling through the loading tips until I could capture a screenshot. The tip is interesting because it echoes the central idea of this project: a hero does not have to be popular to be worth learning. Practicing less-used heroes can expand a player's options, make their picks less predictable, and help them discover strengths that are overlooked by the wider player base. It is also a reminder that the game itself encourages experimentation rather than simply following the most popular meta picks.</p>
+    <p class="small"><strong>Research note:</strong> The loading-tip quotation was transcribed from my own in-game screenshot. I could not locate an independently published online source for the exact wording, so the screenshot serves as the primary documentation for this observation.</p>
     <h3>What further evidence tells us</h3>
     <p>Rank-specific statistics make it possible to investigate whether a hero performs differently as players become more experienced. Current ranked trackers based on Moonton’s published statistics let readers filter win, pick, and ban rates by rank and time period. For example, Belerick’s current Mythic figures can be compared with his all-ranks figures, while hero matchup data can identify opponents that perform particularly well against him. These tools add the rank and counter-pick context that the October 25 all-ranks snapshot does not contain.</p>
     <p>Patch histories also let us compare balance changes with later ranked trends. Obsidia’s August 2026 adjustment replaced the attack-speed bonus on her Ultimate with a shield, specifically to improve survivability. Later official-server patch notes listed nerfs for Miya and Hanabi. Those changes line up with the experience described above, but a before-and-after comparison across multiple ranks and enough matches is needed before attributing a shift in hero performance to any single patch.</p>
@@ -285,6 +287,7 @@ footer{text-align:center;color:#c7d4e5;font-size:.85rem;padding:10px 0 30px}
       <li><a href="https://datawrapper.dwcdn.net/btw4E/2/" target="_blank" rel="noopener">Datawrapper: Pick Rate vs. META Score</a>.</li>
       <li><a href="https://datawrapper.dwcdn.net/CCTFD/1/" target="_blank" rel="noopener">Datawrapper: Ban Rate vs. META Score</a>.</li>
       <li><a href="https://docs.google.com/document/d/1lK2en1-S72CJvAXaEyM8jjCnzh4PxTq6rrESZoOsSr4/edit?tab=t.0" target="_blank" rel="noopener">My Data Diary.</a> Project notes and research diary.</li>
+      <li><strong>In-game loading tip, personally documented.</strong> “Hit a wall in ranked? try practicing less-used heros in classic mode. It might help you with your climb.” I found and transcribed this message from a screenshot I captured while entering an in-game match. No public online source for the exact wording was located.</li>
     </ol>
     <p class="small">Hero artwork belongs to its respective rights holders and is included for educational, non-commercial project presentation.</p>
   </section>
