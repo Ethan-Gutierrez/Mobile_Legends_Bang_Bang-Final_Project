@@ -1,364 +1,227 @@
 <!DOCTYPE html>
+
 <html lang="en">
-
 <head>
-    <title>Beyond the Win Rate: Understanding the Mobile Legends Meta</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <style>
-        body {
-            background-color: #101E38;
-            color: white;
-            font-family: Arial, sans-serif;
-            margin: 0;
-        }
-
-        header {
-            background-color: #193D70;
-            text-align: center;
-            padding: 35px 20px;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 960px;
-            margin: 30px auto;
-        }
-
-        .section {
-            background-color: #193D70;
-            padding: 25px;
-            margin-bottom: 25px;
-            border-radius: 10px;
-            overflow: hidden; /* Keeps floated charts neatly inside the blue card */
-        }
-
-        h1, h2 {
-            color: #FFD34E;
-        }
-
-        h3 {
-            color: #F5D778;
-            margin-top: 22px;
-        }
-
-        p {
-            line-height: 1.7;
-        }
-
-        /* Crisp, Compact Top Banner */
-        .main-image {
-            text-align: center;
-            margin: 20px auto;
-        }
-
-        .main-image img {
-            width: 100%;
-            max-width: 550px;
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-        }
-
-        /* Quarter-Page Floated Chart Box */
-        .chart-box {
-            float: right;
-            width: 46%;
-            min-width: 300px;
-            background-color: white;
-            padding: 12px;
-            margin: 5px 0 15px 22px;
-            border-radius: 10px;
-        }
-
-        /* Formula Callout Box */
-        .formula-box {
-            background-color: #101E38;
-            border-left: 4px solid #FFD34E;
-            padding: 15px 20px;
-            margin: 15px 0;
-            border-radius: 6px;
-            font-family: "Courier New", monospace;
-            font-size: 16px;
-            color: #FFD34E;
-        }
-
-        /* 3-Column Even Row for Hero Portraits */
-        .hero-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            margin: 20px 0;
-            clear: both; /* Places the row cleanly below any floated chart */
-        }
-
-        .hero-card {
-            background-color: #101E38;
-            border-radius: 8px;
-            padding: 12px;
-            width: 31%;
-            text-align: center;
-            box-sizing: border-box;
-        }
-
-        .hero-card img {
-            width: 100%;
-            height: 180px; /* Forces all 3 images to be the exact same height */
-            object-fit: cover; /* Crops cleanly without stretching faces */
-            object-position: top; /* Keeps hero heads/faces in frame */
-            border-radius: 6px;
-        }
-
-        .hero-card h4 {
-            color: #FFD34E;
-            margin: 10px 0 6px 0;
-        }
-
-        .hero-card p {
-            font-size: 14px;
-            line-height: 1.5;
-            margin: 0;
-        }
-
-        a {
-            color: #FFD34E;
-        }
-
-        a:hover {
-            color: white;
-        }
-
-        /* Stacks cleanly on mobile screens */
-        @media (max-width: 700px) {
-            .chart-box {
-                float: none;
-                width: 94%;
-                margin: 15px auto;
-            }
-            .hero-row {
-                flex-direction: column;
-            }
-            .hero-card {
-                width: 100%;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond the Win Rate: Understanding the Mobile Legends Meta</title>
+<style>
+:root{--navy:#101e38;--blue:#193d70;--gold:#ffd34e;--pale:#f5d778;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--white);font-family:Arial,sans-serif;line-height:1.65}
+header{background:linear-gradient(135deg,#193d70,#102849);text-align:center;padding:42px 20px 34px}
+header h1{color:var(--gold);font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:0 auto 12px;max-width:900px}
+header p{margin:6px auto;max-width:800px}
+.container{width:min(94%,1000px);margin:28px auto 60px}
+.section{background:var(--blue);padding:clamp(18px,3vw,30px);margin:0 0 22px;border-radius:12px;overflow:hidden}
+h2{color:var(--gold);margin:0 0 14px;font-size:1.55rem}
+h3{color:var(--pale);margin:22px 0 8px;font-size:1.12rem}
+p{margin:10px 0}
+a{color:var(--gold);overflow-wrap:anywhere}
+a:hover{color:white}
+.kicker{color:var(--pale);font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
+.lead{font-size:1.08rem}
+.hero-banner{display:block;width:100%;max-height:280px;object-fit:cover;object-position:center 35%;border-radius:10px;margin:0 auto 22px}
+.chart-wrap{float:none;width:100%;min-width:0;background:#fff;border-radius:9px;padding:14px;margin:18px 0 22px;overflow:visible}
+.chart-wrap iframe{display:block;width:100%;min-width:100%;border:0;min-height:500px;overflow:visible}
+.chart-caption{font-size:.82rem;color:#334;text-align:center;margin:5px 0 0}
+.clear{clear:both}
+.formula{background:var(--navy);border-left:4px solid var(--gold);padding:14px 18px;margin:15px 0;border-radius:6px;color:var(--gold);font-family:"Courier New",monospace;overflow-wrap:anywhere}
+.note{background:#102849;border-left:4px solid var(--pale);padding:12px 15px;border-radius:6px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;background:#102849;border-radius:8px;overflow:hidden;font-size:.94rem}
+th,td{padding:10px 11px;text-align:left;border-bottom:1px solid #345477}
+th{color:var(--gold);background:#0d2748}
+tr:last-child td{border-bottom:0}
+.small{font-size:.88rem;color:#e3eaf4}
+.timeline{border-left:3px solid var(--gold);margin:18px 0 5px 9px;padding-left:20px}
+.event{position:relative;margin:0 0 22px}
+.event:before{content:"";position:absolute;left:-28px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.event img{float:right;width:104px;height:104px;object-fit:cover;border-radius:8px;margin:0 0 8px 14px}
+.event strong{color:var(--gold)}
+.hero-advice{background:#102849;border:1px solid #47678d;border-radius:9px;padding:17px 20px;margin:18px 0}
+.hero-advice h3{margin-top:0}
+.bar-row{display:grid;grid-template-columns:100px 1fr 66px;gap:10px;align-items:center;margin:11px 0;font-size:.9rem}
+.bar-track{height:13px;background:#345477;border-radius:20px;overflow:hidden}
+.bar{height:100%;background:var(--gold);border-radius:20px}
+.sources li{margin:0 0 10px}
+footer{text-align:center;color:#c7d4e5;font-size:.85rem;padding:10px 0 30px}
+@media(max-width:700px){.chart-wrap{width:100%;margin:16px 0;padding:8px}.chart-wrap iframe{min-height:540px}.event img{width:82px;height:82px}.bar-row{grid-template-columns:82px 1fr 60px}table{font-size:.82rem}th,td{padding:8px 6px}}
+</style>
 </head>
-
 <body>
+<header>
+  <div class="kicker">Data journalism · Mobile Legends: Bang Bang</div>
+  <h1>Beyond the Win Rate: What Makes a Mobile Legends Hero Worth Picking?</h1>
+  <p>How performance, popularity, bans, and balance changes reveal the forces shaping the ranked meta.</p>
+  <p class="small">A snapshot of 133 heroes collected October 25, 2026</p>
+</header>
 
-    <header>
-        <h1>Beyond the Win Rate: Understanding the Mobile Legends Meta</h1>
-        <p>A Data Journalism Project on Mobile Legends: Bang Bang</p>
-        <p>Analyzing Hero Performance, Popularity, and the Current Meta</p>
-    </header>
+<main class="container">
+  <img class="hero-banner" src="https://wallpaperaccess.com/full/1101006.png" alt="Mobile Legends: Bang Bang hero artwork">
 
-    <div class="container">
+  <section class="section" id="intro">
+    <h2>The Battle Begins: Choosing the Right Hero</h2>
+    <p class="lead">In Mobile Legends: Bang Bang, choosing a hero can shape a match before the first minion appears. With more than a hundred heroes available, players must weigh damage, survivability, team roles, and the possibility that an opponent will ban their preferred pick. The obvious question is whether the heroes who win the most are also the heroes players should fear—or choose—the most.</p>
+    <p>Win rate offers one answer, but not the whole story. Pick rate shows which heroes players select, while ban rate reveals which heroes teams would rather keep out of the match. These measures can point in different directions. A hero can win consistently but rarely appear, or attract bans even when their win rate is not the highest.</p>
+    <p>This project examines statistics for 133 heroes from a ranked-data snapshot collected on <strong>October 25, 2026</strong>. It compares win rate, pick rate, and ban rate, then combines them into a custom measure called the META Score. The goal is not to declare one universally best hero. It is to understand why different heroes attract attention—and what those numbers can tell players making their next pick.</p>
+    <p>New players can start with <a href="https://www.youtube.com/watch?v=9gcUzd7qFig" target="_blank" rel="noopener">Kazuki Official’s Mobile Legends beginner guide</a>, which introduces the basic flow of the game.</p>
+  </section>
 
-        <!-- NEW HIGH-RES BANNER IMAGE -->
-        <div class="main-image">
-            <img
-                src="https://wallpaperaccess.com/full/1101006.png"
-                alt="Mobile Legends Bang Bang heroes artwork">
-        </div>
+  <section class="section" id="background">
+    <h2>Understanding the Battlefield</h2>
+    <p>MLBB is a five-versus-five multiplayer online battle arena (MOBA). Each player controls one hero, and teams work together to destroy the opposing base. Heroes fill different jobs: Tanks absorb pressure, Fighters combine durability and damage, Assassins target vulnerable opponents, Mages use magic damage and control, Marksmen deal sustained ranged damage, and Supports help teammates survive or create openings. A Google Play guide to <a href="https://play.google.com/store/apps/editorial?hl=en_US&amp;id=mc_editorialevergreen_post_install_mobile_legends_roles_fcp" target="_blank" rel="noopener">MLBB hero roles</a> provides a useful overview.</p>
+    <p>The <strong>meta</strong>—short for metagame—describes the strategies and hero choices that players believe give them the best chance to win at a particular time. It is not fixed. Developers can strengthen a hero with a buff, reduce a hero’s power with a nerf, or rework abilities altogether. Players then adapt their picks, bans, and team compositions. A small cooldown adjustment can change how often a hero can initiate a fight; a damage nerf can give opponents more time to survive a combo; a mobility buff can make a previously vulnerable hero harder to catch.</p>
+    <p>Balance changes also affect the rest of the roster indirectly. When one hero becomes less threatening, a counter-pick may no longer be necessary. When a hero receives a buff, teams may begin banning it more often, which can open a different strong pick for the opposing side. In this way, the meta is not simply a list of individually powerful heroes. It is a network of matchups, counters, team needs, and player adaptation.</p>
+    <p>During the draft phase, teams ban selected heroes before choosing their own. A high ban rate can therefore signal that players see a hero as disruptive, difficult to counter, or simply too dangerous to leave available. It measures draft pressure, not guaranteed match success.</p>
+  </section>
 
-        <!-- INTRODUCTION -->
-        <div class="section" id="introduction">
-            <h2>Introduction</h2>
+  <section class="section" id="method">
+    <h2>What the Numbers Measure</h2>
+    <p>The dataset contains one row for each of 133 heroes. The snapshot was collected on October 25, 2026, and represents a particular moment in ranked play—not a live ranking and not a record of every match ever played. The Kaggle citation identifies <strong>Mohammad Farid Hendianto</strong> as the dataset author; the account slug in the URL is not the author credit.</p>
+    <p><strong>Win rate</strong> is the percentage of matches won when a hero is played. <strong>Pick rate</strong> measures how often players select that hero. <strong>Ban rate</strong> measures how often the hero is removed during drafting. Pick and ban rates can reflect popularity, perceived threat, role needs, and player habits—not just raw power.</p>
+    <h3>A custom measure: the META Score</h3>
+    <p>To compare these dimensions, this project calculates a META Score using the following formula:</p>
+    <div class="formula">META Score = (Win Rate − 45) × Pick Rate + (0.5 × Ban Rate)</div>
+    <p>The formula gives weight to performance above a 45% baseline, scaled by pick rate, while also recognizing ban pressure. It is a project-created index, not an official Moonton statistic or a universally accepted measure of hero strength. It should be read alongside the original rates rather than as a replacement for them.</p>
+    <p>The figures are aggregate rates for the snapshot as a whole, rather than separate results for every rank, role, or team composition. That makes them useful for describing broad patterns across the roster, while rank-specific articles and statistics help explain why the experience may differ from one tier to another. The October 25 snapshot is also a single moment in a changing game, so patch history is used here as context—not as proof that one adjustment directly caused a particular win, pick, or ban rate.</p>
+  </section>
 
-            <p>
-                In competitive multiplayer games, choosing the right character can sometimes be just as important as knowing how to play the game itself. This is especially true in Mobile Legends: Bang Bang (MLBB), a multiplayer online battle arena (MOBA) game where two teams compete against each other using heroes with unique abilities, strengths, and weaknesses. With more than a hundred heroes available, players must constantly adapt to balance changes, new updates, and evolving strategies. Some heroes become highly sought after, others are frequently banned before a match even begins, and some seem to disappear from competitive play altogether. But an interesting question emerges when looking at these trends: Are the most popular heroes actually the strongest, or is there more to the Mobile Legends meta than simply winning games?
-            </p>
+  <section class="section" id="winrate">
+    <h2>Does Winning Make a Hero Strong?</h2>
+    <p>A high win rate sounds like the clearest sign of strength, but it can hide how rarely a hero is selected. A niche pick may be used mainly by experienced players or in favorable matchups. A popular hero, meanwhile, may be chosen by players with very different levels of experience.</p>
+    <p>In this snapshot, <strong>Masha has the highest win rate at 60.84%</strong>, yet her pick rate is only 0.53%. That contrast matters: she performs extremely well in the matches where she appears, but she is not a frequent selection. Her numbers make her a standout performer, not automatically the best choice for every player or team.</p>
+    <p>At the other end, Miya’s 49.71% win rate and 2.42% pick rate show a hero who is selected much more often without recording the highest win rate. Her popularity may reflect familiarity and accessibility as much as competitive dominance.</p>
+    <h3>Win-rate comparison among the five featured heroes</h3>
+    <div class="bar-row"><span>Masha</span><div class="bar-track"><div class="bar" style="width:60.84%"></div></div><strong>60.84%</strong></div>
+    <div class="bar-row"><span>Obsidia</span><div class="bar-track"><div class="bar" style="width:53.49%"></div></div><strong>53.49%</strong></div>
+    <div class="bar-row"><span>Belerick</span><div class="bar-track"><div class="bar" style="width:52.05%"></div></div><strong>52.05%</strong></div>
+    <div class="bar-row"><span>Eudora</span><div class="bar-track"><div class="bar" style="width:50.66%"></div></div><strong>50.66%</strong></div>
+    <div class="bar-row"><span>Miya</span><div class="bar-track"><div class="bar"><!-- placeholder --></div></div><strong>49.71%</strong></div>
+    <p class="small">Bars are scaled to a 0–100% range. This compact comparison is a project-made visualization, not a Datawrapper chart.</p>
+  </section>
 
-            <p>
-                A common way to evaluate a hero's performance is through win rate, which measures how frequently a hero wins their matches. However, win rate alone may not provide a complete picture of a hero's position in the current meta. Pick rates and ban rates can reveal additional information about how frequently players select or prevent others from using particular heroes. A hero might not have the highest win rate but could still be considered highly influential because of how frequently players choose to ban them.
-            </p>
-
-            <p>
-                To explore this question, this project examines statistics from 133 Mobile Legends heroes using data collected from the game's official API on October 25, 2026. The analysis focuses on three main statistics: pick rate, win rate, and ban rate, along with a calculated measurement known as the META Score. By comparing these values and examining the relationships between them, this project investigates what makes certain heroes stand out from the rest.
-            </p>
-        </div>
-
-        <!-- BACKGROUND -->
-        <div class="section" id="background">
-            <h2>Background: Understanding Mobile Legends</h2>
-
-            <h3>What Is Mobile Legends: Bang Bang?</h3>
-            <p>
-                Released in 2016 by Moonton, <em>Mobile Legends: Bang Bang</em> is one of the world's most popular mobile esports titles. It belongs to the <strong>MOBA (Multiplayer Online Battle Arena)</strong> genre—a style of strategy game similar to <em>League of Legends</em> or <em>Dota 2</em>, but streamlined for smartphones. Instead of controlling an entire army, each player controls a single fantasy character, called a "hero," with distinct combat abilities.
-            </p>
-
-            <h3>How Does the Game Work?</h3>
-            <p>
-                Every standard match pits two teams of five players against each other on a symmetrical map divided into three paths, or "lanes." The objective is straightforward: work together to destroy the opposing team's fortified base while defending your own. As outlined in <a href="https://www.youtube.com/watch?v=9gcUzd7qFig" target="_blank">Kazuki Official's beginner guide</a> and <a href="https://www.youtube.com/watch?v=tYIg66gTR38" target="_blank">Elgin's role breakdown</a>, success depends on team composition. A balanced squad typically combines durable frontline Tanks, high-damage Marksmen and Mages, agile Assassins, and healing Supports.
-            </p>
-
-            <h3>What Is the Meta and Why Does It Matter?</h3>
-            <p>
-                In competitive gaming, <strong>the meta</strong> (short for <em>metagame</em>, or "most effective tactics available") refers to the unwritten consensus among players about which characters and strategies give the highest chance of winning at a given moment. Because developers regularly release software updates—"patches"—that strengthen ("buff") weak heroes or weaken ("nerf") overpowered ones, the meta is constantly shifting. Understanding the meta helps players predict which heroes will dominate ranked matches and professional tournaments.
-            </p>
-
-            <h3>Hero Selection, Bans, and Seasonal Updates</h3>
-            <p>
-                Before a competitive match begins, teams enter a "draft phase." During this phase, each team is allowed to <strong>ban</strong> specific heroes, locking those characters out so nobody can play them in that match. Once bans are finished, players take turns picking from the remaining roster of 133 heroes, with no duplicate heroes allowed across the two teams. Because players only waste a ban on a character they genuinely fear facing, ban rates serve as a direct barometer of player perception.
-            </p>
-        </div>
-
-        <!-- THE NUMBERS BEHIND THE META -->
-        <div class="section" id="data">
-            <h2>The Numbers Behind the Meta</h2>
-
-            <h3>Understanding the Dataset</h3>
-            <p>
-                To move beyond player rumors and tier-list opinions, this analysis uses live ranked match data from the <a href="https://www.mobilelegends.com/rank" target="_blank">Official Mobile Legends Hero Rankings</a> alongside historical tracking records compiled via <a href="https://www.kaggle.com/datasets/ireddragonicy/mlbb-ranking?select=mlbb_api_ranking.csv" target="_blank">Kaggle's MLBB API dataset</a> and <a href="https://mlbbhub.com/statistics" target="_blank">MLBB Hub</a>. Every row in the cleaned dataset represents one of the 133 playable heroes in the game.
-            </p>
-
-            <h3>Pick Rate, Win Rate, and Ban Rate</h3>
-            <p>
-                Three core percentages form the foundation of MOBA data analysis:
-            </p>
-            <p>
-                <strong>Win Rate:</strong> The percentage of matches a hero wins when they are played. Because every match has one winning team and one losing team, the average win rate hovers near 50%. Even a 53% or 54% win rate is considered remarkably strong across thousands of games.<br>
-                <strong>Pick Rate:</strong> The percentage of all matches in which a hero is selected by a player. High pick rates indicate popularity, ease of use, or versatility.<br>
-                <strong>Ban Rate:</strong> The percentage of matches in which players choose to remove a hero during the pre-game draft. A high ban rate means the community views a hero as frustrating or unfair to play against.
-            </p>
-
-            <h3>What Is the META Score?</h3>
-            <p>
-                Looking at win rate, pick rate, and ban rate separately can be misleading. A niche hero might have a 55% win rate simply because only a tiny handful of dedicated experts ever play them. Conversely, a trendy hero might have a massive pick rate while losing more than half their games. To capture a hero's true overall impact on the game, this project uses a composite metric called the <strong>META Score</strong>, calculated as:
-            </p>
-
-            <div class="formula-box">
-                META Score = ((Win Rate &minus; 45) &times; Pick Rate) + (Ban Rate &times; 0.5)
-            </div>
-
-            <p>
-                This formula balances performance with community pressure. Subtracting 45 from a hero's win rate establishes a baseline so that heroes winning above 45% gain positive momentum multiplied by how often they actually appear in matches (Pick Rate). Adding half of the Ban Rate ensures that dominant heroes—the ones so feared that players rarely even allow them into a match—still receive credit for shaping the competitive environment.
-            </p>
-
-            <h3>How the Data Was Collected and Cleaned</h3>
-            <p>
-                Raw API exports from third-party trackers such as <a href="https://mlbb-stats.com/" target="_blank">MLBB Stats</a> and <a href="https://www.mlbbadvisor.com/" target="_blank">MLBB Meta Advisor</a> often include duplicate entries across different skill brackets and unformatted percentage strings. During data cleaning, percentage symbols were stripped into numeric values, incomplete test-server entries were removed, and the META Score column was computed across all 133 active heroes before importing into <a href="https://datawrapper.dwcdn.net/HaqwT/1/" target="_blank">Datawrapper</a>.
-            </p>
-        </div>
-
-        <!-- VISUALIZATION 1 -->
-        <div class="section" id="visualization1">
-            <h2>Visualization 1: Win Rate vs. META Score</h2>
-
-            <!-- QUARTER-PAGE FLOATED CHART -->
-            <div class="chart-box">
-                <iframe
-                    title="Mobile Legends: Bang Bang, Meta Score and Win Rate Correlation"
-                    aria-label="Scatter Plot"
-                    id="datawrapper-chart-HaqwT"
-                    src="https://datawrapper.dwcdn.net/HaqwT/1/"
-                    scrolling="no"
-                    frameborder="0"
-                    style="border: none; width: 100%;"
-                    height="360">
-                </iframe>
-            </div>
-
-            <p>
-                This scatterplot examines the relationship between hero win rates (horizontal axis) and calculated META Scores (vertical axis) across all 133 heroes in the dataset.
-            </p>
-
-            <h3>What Does the Graph Reveal?</h3>
-            <p>
-                At first glance, one might assume that the heroes with the highest win rates would automatically sit at the top of the chart. Instead, the data clusters heavily near the bottom between a 47% and 53% win rate, while a select group of outliers shoots dramatically upward in META Score. In other words, winning slightly more than half your games is not enough to define the meta—true meta dominance requires high pick or ban pressure.
-            </p>
-
-            <h3>Obsidia, Eudora, and Belerick: Three Interesting Examples</h3>
-            <p>
-                Looking closely at individual data points reveals three distinct ways heroes interact with the meta:
-            </p>
-
-            <!-- 3-HERO EVEN ROW -->
-            <div class="hero-row">
-                <div class="hero-card">
-                    <img src="https://tse1.mm.bing.net/th/id/OIP.krzJrSxMgWWoiNNPCGpNKAAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Obsidia">
-                    <h4>Obsidia</h4>
-                    <p><strong>The High-Pressure Threat:</strong> Obsidia commands massive attention in drafts, demonstrating how high ban and pick rates propel a hero's META Score upward even when opponents actively counter-strategize against her.</p>
-                </div>
-
-                <div class="hero-card">
-                    <img src="https://liquipedia.net/commons/images/thumb/9/92/Eudora_infobox.jpg/600px-Eudora_infobox.jpg" alt="Eudora">
-                    <h4>Eudora</h4>
-                    <p><strong>The Popular Starter Mage:</strong> Accessible to casual players and straightforward to play, Eudora maintains steady visibility in standard matches without warping high-level bans.</p>
-                </div>
-
-                <div class="hero-card">
-                    <img src="https://tse1.mm.bing.net/th/id/OIP.laJILH9QnDV0Z4uEku9LDwAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Belerick">
-                    <h4>Belerick</h4>
-                    <p><strong>The Quiet Specialist:</strong> Rarely banned and less flashy than damage dealers, Belerick thrives in specific team matchups where his defensive durability quietly secures wins.</p>
-                </div>
-            </div>
-
-            <h3>Why a High META Score Does Not Always Mean a High Win Rate</h3>
-            <p>
-                When a hero becomes famous as "overpowered," two things happen immediately: less experienced players rush to pick them, and enemy teams build their entire strategy around shutting them down. Both effects pull the hero's raw win rate back toward 50%. The META Score captures what raw win rate misses—how much a single hero forces all ten players in a lobby to adapt before the match even starts.
-            </p>
-        </div>
-
-        <!-- VISUALIZATION 2 -->
-        <div class="section" id="visualization2">
-            <h2>Visualization 2: Hero Popularity and Ban Rates</h2>
-
-            <h3>Which Heroes Are Picked Most Frequently?</h3>
-            <p>[Add second Datawrapper chart using &lt;div class="chart-box"&gt; and write analysis of pick rates here.]</p>
-
-            <h3>Which Heroes Are Banned Most Frequently?</h3>
-            <p>[Discuss which heroes dominate the ban phase and why players fear facing them.]</p>
-
-            <h3>Does Popularity Reflect Hero Strength?</h3>
-            <p>[Compare casual popularity vs. competitive effectiveness.]</p>
-        </div>
-
-        <!-- VISUALIZATION 3 -->
-        <div class="section" id="visualization3">
-            <h2>Visualization 3: Comparing Hero Performance</h2>
-
-            <h3>Identifying the Strongest Overall Heroes</h3>
-            <p>[Add third Datawrapper chart using &lt;div class="chart-box"&gt; and highlight top performers.]</p>
-
-            <h3>Comparing Multiple Statistics</h3>
-            <p>[Explain how combining win, pick, and ban metrics separates balanced heroes from meta outliers.]</p>
-
-            <h3>What Makes a Hero Stand Out in the Current Meta?</h3>
-            <p>[Tie back to roles, seasonal patches, or pro play trends.]</p>
-        </div>
-
-        <!-- CONCLUSION -->
-        <div class="section" id="conclusion">
-            <h2>Conclusion: What Actually Makes a Hero Strong?</h2>
-
-            <h3>Key Findings</h3>
-            <p>[Summarize 3 main takeaways from the charts.]</p>
-
-            <h3>What the Numbers Tell Us About the Meta</h3>
-            <p>[Reflect on the gap between player perception (bans/picks) and actual match outcomes (win rates).]</p>
-
-            <h3>Final Thoughts</h3>
-            <p>[Wrap up with why understanding data behind competitive games matters.]</p>
-        </div>
-
-        <!-- SOURCES -->
-        <div class="section" id="sources">
-            <h2>Sources and References</h2>
-
-            <p>1. <a href="https://www.mobilelegends.com/rank" target="_blank">Mobile Legends Official Hero Rankings</a></p>
-            <p>2. <a href="https://www.youtube.com/watch?v=9gcUzd7qFig" target="_blank">Kazuki Official - Mobile Legends Beginner Guide 2026</a></p>
-            <p>3. <a href="https://www.youtube.com/watch?v=tYIg66gTR38" target="_blank">Elgin - Which MLBB Role Should You Play?</a></p>
-            <p>4. <a href="https://mlbbhub.com/statistics" target="_blank">MLBB Hub - Hero Statistics</a></p>
-            <p>5. <a href="https://mlbb-stats.com/" target="_blank">MLBB Stats - Hero Rankings and Statistics</a></p>
-            <p>6. <a href="https://www.mlbbadvisor.com/" target="_blank">MLBB Meta Advisor - Hero Tier Lists and Patch Analysis</a></p>
-            <p>7. <a href="https://www.kaggle.com/datasets/ireddragonicy/mlbb-ranking?select=mlbb_api_ranking.csv" target="_blank">Kaggle - MLBB Ranking: Heroes and Gameplay Insights</a></p>
-            <p>8. <a href="https://datawrapper.dwcdn.net/HaqwT/1/" target="_blank">Datawrapper - META Score and Win Rate Correlation</a></p>
-        </div>
-
+  <section class="section" id="picks">
+    <h2>Popularity Is Not the Same as Power</h2>
+    <div class="chart-wrap">
+      <iframe title="Pick Rate vs META Score" aria-label="Datawrapper chart: Pick Rate vs META Score" src="https://datawrapper.dwcdn.net/btw4E/2/" scrolling="no" height="520"></iframe>
+      <p class="chart-caption">Pick rate plotted against META Score.</p>
     </div>
+    <p>Pick rate offers a window into player behavior. Some heroes are selected because they are flexible, familiar, easy to learn, or popular in the current conversation around the game. Others may be powerful but require more practice, a specific team composition, or a favorable matchup.</p>
+    <p>Obsidia has the highest pick rate in this snapshot at 2.51%, narrowly ahead of Hanabi at 2.49% and Miya at 2.42%. Obsidia also has a 53.49% win rate and a META Score of 40.28. Her position suggests that popularity and strong performance can overlap—but one does not automatically explain the other.</p>
+    <div class="clear"></div>
+    <div class="hero-advice">
+      <h3>A practical reminder: choose a hero you can play well</h3>
+      <p>A hero with a high statistical rating is not necessarily the best pick for every player. A simpler hero can help someone learn positioning, map awareness, timing, and teamwork without also struggling with a complicated combo. METAMMO’s <a href="https://metammo.com/mobile-legends-guide/guides/best-heroes-for-beginners" target="_blank" rel="noopener">Season 42 beginner-hero guide</a> argues that useful starter heroes have readable skills, forgiving mistakes, and teach fundamentals. It recommends straightforward choices across roles, including Tigreal, Miya, Eudora, and Rafaela.</p>
+      <p>Kazuki Official’s <a href="https://www.youtube.com/watch?v=9gcUzd7qFig" target="_blank" rel="noopener">2026 beginner guide</a> similarly presents a list of accessible first heroes and encourages new players to learn the map, objectives, and roles before trying to master the entire roster. These guides do not prove that easy heroes have higher win rates. Instead, they explain why accessibility matters: a player who can reliably execute a hero’s basic job has more attention available for watching the minimap, tracking objectives, and helping teammates.</p>
+      <p>For a player still developing fundamentals, comfort and consistency may matter more than chasing the current top score. The best starter hero is not necessarily the easiest forever; it is often a stepping stone toward understanding a role and eventually learning more demanding heroes.</p>
+    </div>
+  </section>
 
+  <section class="section" id="bans">
+    <h2>The Heroes Players Fear Most</h2>
+    <div class="chart-wrap">
+      <iframe title="Ban Rate vs META Score" aria-label="Datawrapper chart: Ban Rate vs META Score" src="https://datawrapper.dwcdn.net/CCTFD/1/" scrolling="no" height="520"></iframe>
+      <p class="chart-caption">Ban rate plotted against META Score.</p>
+    </div>
+    <p>Ban rate tells a different story from win rate. A hero may be banned because opponents dislike facing their abilities, because the hero can disrupt a team’s plan, or because players believe the hero is too risky to leave open. A ban does not prove that the hero would have won the match.</p>
+    <p><strong>Hirara has the highest ban rate in the dataset at 67.78%.</strong> Belerick follows the same broader pattern of draft pressure, with a 57.31% ban rate. Eudora’s 54.06% ban rate is also notable: despite a 50.66% win rate, she was still frequently removed from matches. Her ban rate suggests that players continued to regard her as a threat after a balance adjustment earlier in October.</p>
+    <div class="clear"></div>
+  </section>
+
+  <section class="section" id="comparison">
+    <h2>Five Heroes, Five Different Stories</h2>
+    <p>The comparison below brings together five heroes that illustrate why no single statistic can explain the meta.</p>
+    <table>
+      <thead><tr><th>Hero</th><th>Win rate</th><th>Pick rate</th><th>Ban rate</th><th>META Score</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Belerick</strong></td><td>52.05%</td><td>1.67%</td><td>57.31%</td><td><strong>40.43</strong></td></tr>
+        <tr><td><strong>Obsidia</strong></td><td>53.49%</td><td>2.51%</td><td>37.95%</td><td>40.28</td></tr>
+        <tr><td><strong>Masha</strong></td><td><strong>60.84%</strong></td><td>0.53%</td><td>37.13%</td><td>26.96</td></tr>
+        <tr><td><strong>Miya</strong></td><td>49.71%</td><td>2.42%</td><td>5.58%</td><td>14.19</td></tr>
+        <tr><td><strong>Eudora</strong></td><td>50.66%</td><td>1.83%</td><td>54.06%</td><td>37.39</td></tr>
+      </tbody>
+    </table>
+    <p>Belerick has the highest META Score in this group, narrowly ahead of Obsidia. Obsidia combines the strongest pick rate with a strong win rate. Masha is the clear win-rate leader but appears in relatively few matches. Miya is frequently picked but has a low ban rate. Eudora’s high ban rate stands out beside a more moderate win rate.</p>
+    <p>The project’s highest META Score is not the same thing as the highest win rate, pick rate, or ban rate. That is precisely why the separate measurements matter.</p>
+    <h3>Relative ban pressure in the comparison group</h3>
+    <div class="bar-row"><span>Belerick</span><div class="bar-track"><div class="bar" style="width:57.31%"></div></div><strong>57.31%</strong></div>
+    <div class="bar-row"><span>Obsidia</span><div class="bar-track"><div class="bar" style="width:37.95%"></div></div><strong>37.95%</strong></div>
+    <div class="bar-row"><span>Masha</span><div class="bar-track"><div class="bar" style="width:37.13%"></div></div><strong>37.13%</strong></div>
+    <div class="bar-row"><span>Miya</span><div class="bar-track"><div class="bar" style="width:5.58%"></div></div><strong>5.58%</strong></div>
+    <div class="bar-row"><span>Eudora</span><div class="bar-track"><div class="bar" style="width:54.06%"></div></div><strong>54.06%</strong></div>
+  </section>
+
+  <section class="section" id="personal-experience">
+    <h2>From the Player’s Perspective: When the Meta Changes</h2>
+    <p>Statistics can show which heroes are performing well, but they cannot fully capture what it feels like to play them in a ranked match. I currently compete in <strong>Mythical Immortal, at approximately 47 stars</strong>, and my own experience gives me another perspective on the numbers in this project. Recently, I began playing Obsidia and Belerick more often, and I noticed my ranked win rate improving. I cannot attribute that improvement entirely to those two heroes, but both have made a noticeable difference in how comfortably I can approach team fights.</p>
+    <p>Obsidia became a much more comfortable pick for me after her shield buff. The added survivability makes it easier to stay involved in a fight, contribute to the team, and avoid being eliminated almost instantly. Instead of constantly worrying about being the first player taken out, I can focus more on positioning and helping my team. This is one way a buff can matter beyond damage numbers: better survivability can make a hero feel more reliable and rewarding to play.</p>
+    <p>Belerick offers a different kind of strength. His healing, mobility, and taunt abilities make him effective at closing distance, grouping enemies, and starting fights on favorable terms. When my teammates follow up on his engagement, he can force opponents into a fight that is extremely difficult for them to win. His durability and sustain also make him frustratingly difficult to eliminate, especially when the opposing team does not have enough effective tools to counter him.</p>
+    <p>I have also felt the impact of other balance changes in the heroes I encounter and choose. In my experience, nerfs to Miya and Hanabi, combined with Obsidia’s shield buff, have made Obsidia feel like one of the strongest picks available. Belerick, meanwhile, can feel as though he has too much staying power when the opposing team lacks strong answers to his healing and durability. These are personal observations from my ranked games, not proof that the changes alone caused the wider statistical trends. Still, they show how balance adjustments can influence player confidence, hero selection, and the way team fights unfold.</p>
+    <p class="small">This account reflects one high-ranked player’s experience. It complements the dataset but should not be treated as a controlled test or as a description of every Mythical Immortal match.</p>
+  </section>
+
+  <section class="section" id="rank">
+    <h2>One Game, Different Ranks</h2>
+    <p>Hero choice can vary with player experience because the same skill set can be easier to use in one environment than another. At lower ranks, a direct ability or forgiving escape can be valuable while players are still learning positioning, timing, map awareness, and objectives. At higher ranks, opponents are more likely to recognize predictable skill patterns, punish poor positioning, coordinate crowd control, and draft around a hero’s weaknesses. A pick that succeeds because opponents do not respond to it may become less effective when those responses become consistent.</p>
+    <p>This is why an all-rank average can hide meaningful differences. The <a href="https://www.mobilelegends.com/rank/guide" target="_blank" rel="noopener">official MLBB ranking guide</a> separates rankings by tiers such as Epic, Legend, Mythic, Mythical Honor, and Mythical Glory+. Independent trackers such as <a href="https://mlbbnexus.com/how-it-works" target="_blank" rel="noopener">MLBB Nexus</a> also describe collecting win, pick, and ban rates across rank brackets and time windows. These tools make it possible to ask a more precise question: does a hero remain effective as opponents become more experienced, or does the hero’s value depend on the rank being examined?</p>
+    <p>For example, current rank-filtered tables illustrate that the leaders can differ between tiers. A December 15, 2026 MLBBDex snapshot lists Lolita as the highest-win-rate hero in Epic, while its Mythic table lists Argus. The top ban target also differs between the two tables. These are later statistics, not October 25 results, but they demonstrate why rank should be treated as an important variable rather than assuming one global ranking applies to everyone.</p>
+    <p>The practical takeaway is that players should compare heroes within their own rank and role whenever possible. A high-level tier list may reflect coordinated drafts and precise execution that are not yet common in lower tiers. Conversely, a hero who is easy to execute and punishes common mistakes can be especially valuable outside the highest ranks. Because this project’s October 25 file combines rank groups, its findings describe the overall snapshot rather than a separate ranking for Epic, Legend, or Mythic.</p>
+  </section>
+
+  <section class="section" id="patches">
+    <h2>When the Rules Change: October’s Balance Timeline</h2>
+    <p>Balance updates can shift the meta by changing a hero’s damage, durability, cooldowns, or overall usefulness. The October 25 snapshot landed during a period of active balance changes, making patch history especially useful context. A patch note tells us what developers changed and why; ranked statistics tell us how heroes were performing in the dataset. Those are related forms of evidence, but they answer different questions.</p>
+    <div class="timeline">
+      <div class="event">
+        <strong>September 16, 2026 · Patch 2.2.16</strong>
+        <p>Masha received a full revamp as part of the 10th-anniversary update. That matters when interpreting her 60.84% win rate: the figure reflects the redesigned hero in the post-revamp environment, not an unchanged version of Masha.</p>
+        <div class="clear"></div>
+      </div>
+      <div class="event">
+        <img src="https://mlbb.io/news/patch-archive/eudora.webp" alt="Eudora hero artwork">
+        <strong>October 14, 2026 · Patch 2.2.16a</strong>
+        <p>Eudora was nerfed on the original server. The patch reduced the center-area, outer-area, and delayed damage of her Ultimate. The accompanying patch explanation said she had been too oppressive in the early-to-mid game. Since the data was collected October 25, the snapshot came after this change. Her 54.06% ban rate therefore shows that she remained a frequent ban target after the nerf. A damage reduction does not instantly erase a hero’s draft reputation, and the snapshot cannot tell us whether the ban rate was already falling or rising.</p>
+        <div class="clear"></div>
+      </div>
+      <div class="event">
+        <strong>October 15–24, 2026 · Advanced Server testing</strong>
+        <p>Further balance work continued on the Advanced Server. The October 15 test build included buffs for Lukas, Aldous, and Belerick, alongside other hero adjustments. These changes were experimental and should not be treated as confirmed live-server changes on October 25. They are still worth noting because test-server adjustments show which heroes developers were considering for future changes. Players should always check whether a note is labeled Original Server or Advanced Server before assuming it has changed ranked play.</p>
+      </div>
+      <div class="event">
+        <strong>October 25, 2026 · Data snapshot</strong>
+        <p>The dataset used in this project was collected. The results should be read as a snapshot of the game at this point in time.</p>
+      </div>
+    </div>
+    <p>Patch notes help explain why a meta is temporary. A buff can make an overlooked hero more attractive; a nerf can reduce a hero’s damage without making that hero irrelevant. Players also need time to adapt, discover counters, and decide whether a change matters in real matches. A hero can remain heavily banned after a nerf because players remember how dangerous the hero was, because the nerf did not address the most frustrating part of the kit, or because the hero still fits popular team strategies. Conversely, a buff does not guarantee a rise in pick rate if the hero remains difficult to use or has unfavorable matchups.</p>
+  </section>
+
+  <section class="section" id="takeaways">
+    <h2>What Should Players Actually Look For?</h2>
+    <p>The October 25 data points to three practical lessons. First, do not judge a hero by win rate alone: Masha’s high win rate and low pick rate tell a different story from Obsidia’s high pick rate and strong overall score. Second, pay attention to bans: Belerick and Eudora show how a hero can exert draft pressure even without leading the win-rate rankings. Third, choose a hero that fits the role your team needs and that you can execute consistently.</p>
+    <p>For players trying to improve, the best decision is not always to copy the most-banned or highest-scoring hero. Learn a small pool of heroes, understand their strengths and weaknesses, and consider how they fit the team. Statistics can help narrow the choices, but practice and teamwork determine what happens once the match begins.</p>
+    <p>The meta is not a permanent list of winners. It is a moving conversation between developers and players—and every patch gives that conversation another chance to change.</p>
+  </section>
+
+  <section class="section" id="sources">
+    <h2>Sources and Further Reading</h2>
+    <p class="small">The following sources include background guides, rank-specific statistics, patch reporting, the original dataset, and the visualizations used in this project.</p>
+    <ol class="sources">
+      <li><a href="https://www.youtube.com/watch?v=9gcUzd7qFig" target="_blank" rel="noopener">Kazuki Official. “Mobile Legends Beginner Guide 2026.”</a> Beginner overview video.</li>
+      <li><a href="https://metammo.com/mobile-legends-guide/guides/best-heroes-for-beginners" target="_blank" rel="noopener">METAMMO. “Best Mobile Legends Heroes for Beginners.”</a> Season 42 discussion of accessible heroes and learning fundamentals.</li>
+      <li><a href="https://www.mlbb.wiki/wiki/statistics" target="_blank" rel="noopener">MLBB Wiki. “Hero Statistics.”</a> Rank-filtered win, pick, and ban statistics.</li>
+      <li><a href="https://www.mobilelegends.com/rank/guide" target="_blank" rel="noopener">Mobile Legends: Bang Bang. “Ranking Guide.”</a> Official rank categories and ranked-statistics guide.</li>
+      <li><a href="https://mlbbnexus.com/how-it-works" target="_blank" rel="noopener">MLBB Nexus. “How It Works.”</a> Explains its use of rank-specific ranked match statistics and time windows.</li>
+      <li><a href="https://mlbbdex.com/en/statistics/epic" target="_blank" rel="noopener">MLBBDex. “Epic Hero Statistics.”</a> December 15, 2026 rank-specific snapshot.</li>
+      <li><a href="https://mlbbdex.com/en/statistics/mythic" target="_blank" rel="noopener">MLBBDex. “Mythic Hero Statistics.”</a> December 15, 2026 rank-specific snapshot.</li>
+      <li><a href="https://mlbb.io/en/patch-notes" target="_blank" rel="noopener">MLBB.io. “Mobile Legends Patch Notes.”</a> Patch archive, including September 16 and October 14, 2026 updates.</li>
+      <li><a href="https://liquipedia.net/mobilelegends/Patch_2.2.16a" target="_blank" rel="noopener">Liquipedia. “Patch 2.2.16a.”</a> October 14, 2026 original-server patch details.</li>
+      <li><a href="https://esports.gg/guides/mobile-legends-bang-bang/advanced-server-patch-2-3-36-notes/" target="_blank" rel="noopener">Esports.gg. “Advanced Server Patch 2.3.36 Notes.”</a> Example of experimental balance changes; Advanced Server notes are not live-server updates.</li>
+      <li>Hendianto, Mohammad Farid. <em>MLBB Ranking – Heroes and Gameplay Insights</em>. Kaggle, 2026. <a href="https://doi.org/10.34740/KAGGLE/DSV/19637044" target="_blank" rel="noopener">https://doi.org/10.34740/KAGGLE/DSV/19637044</a>. Dataset snapshot collected October 25, 2026.</li>
+      <li><a href="https://datawrapper.dwcdn.net/btw4E/2/" target="_blank" rel="noopener">Datawrapper: Pick Rate vs. META Score</a>.</li>
+      <li><a href="https://datawrapper.dwcdn.net/CCTFD/1/" target="_blank" rel="noopener">Datawrapper: Ban Rate vs. META Score</a>.</li>
+    </ol>
+  </section>
+  <footer>Mobile Legends: Bang Bang · Historical ranked-data snapshot · October 25, 2026</footer>
+</main>
 </body>
 </html>
