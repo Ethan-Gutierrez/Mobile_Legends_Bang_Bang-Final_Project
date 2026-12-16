@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,10 +21,7 @@ a{color:var(--gold);overflow-wrap:anywhere}
 a:hover{color:white}
 .kicker{color:var(--pale);font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
 .lead{font-size:1.08rem}
-
-/* Larger title image */
 .hero-banner{display:block;width:100%;height:clamp(300px,48vw,460px);max-height:460px;object-fit:contain;object-position:center;background:#0b1930;border-radius:10px;margin:0 auto 22px;padding:8px}
-
 .chart-wrap{float:right;width:47%;min-width:290px;background:#fff;border-radius:9px;padding:10px;margin:5px 0 16px 22px}
 .chart-wrap iframe{display:block;width:100%;border:0}
 .chart-caption{font-size:.82rem;color:#334;text-align:center;margin:5px 0 0}
@@ -41,8 +39,6 @@ tr:last-child td{border-bottom:0}
 .event img{float:right;width:104px;height:104px;object-fit:cover;border-radius:8px;margin:0 0 8px 14px}
 .event strong{color:var(--gold)}
 .hero-advice{background:#102849;border:1px solid #47678d;border-radius:9px;padding:17px 20px;margin:18px 0}
-
-/* Character profiles */
 .hero-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
 .hero-profile{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:start;background:#102849;border:1px solid #345477;border-radius:10px;padding:13px}
 .hero-profile img{width:100%;height:170px;object-fit:cover;object-position:center top;border-radius:7px}
@@ -51,33 +47,22 @@ tr:last-child td{border-bottom:0}
 .hero-profile .stats{color:#e5edf8;font-size:.85rem}
 .role-list{padding-left:20px}
 .role-list li{margin:6px 0}
-@media(max-width:700px){
-.hero-grid{grid-template-columns:1fr}
-.hero-profile{grid-template-columns:112px 1fr}
-.hero-profile img{height:145px}
-}
+@media(max-width:700px){.hero-grid{grid-template-columns:1fr}.hero-profile{grid-template-columns:112px 1fr}.hero-profile img{height:145px}}
 .hero-advice h3{margin-top:0}
 .bar-row{display:grid;grid-template-columns:100px 1fr 66px;gap:10px;align-items:center;margin:11px 0;font-size:.9rem}
 .bar-track{height:13px;background:#345477;border-radius:20px;overflow:hidden}
 .bar{height:100%;background:var(--gold);border-radius:20px}
 .sources li{margin:0 0 10px}
 footer{text-align:center;color:#c7d4e5;font-size:.85rem;padding:10px 0 30px}
-@media(max-width:700px){
-.chart-wrap{float:none;width:100%;min-width:0;margin:14px auto}
-.event img{width:82px;height:82px}
-.bar-row{grid-template-columns:82px 1fr 60px}
-table{font-size:.82rem}
-th,td{padding:8px 6px}
-}
+@media(max-width:700px){.chart-wrap{float:none;width:100%;min-width:0;margin:14px auto}.event img{width:82px;height:82px}.bar-row{grid-template-columns:82px 1fr 60px}table{font-size:.82rem}th,td{padding:8px 6px}}
 </style>
 </head>
 <body>
-
 <header>
   <div class="kicker">Data journalism · Mobile Legends: Bang Bang</div>
   <h1>Beyond the Win Rate: What Makes a Mobile Legends Hero Worth Picking?</h1>
   <p>How performance, popularity, bans, and balance changes reveal the forces shaping the ranked meta.</p>
-  <p class="small">A snapshot of 133 heroes collected October 25, 2026</p>
+  <p class="small">Updated December 16, 2026 · Ranked data snapshot collected October 25, 2026</p>
 </header>
 
 <main class="container">
@@ -85,9 +70,9 @@ th,td{padding:8px 6px}
 
   <section class="section" id="intro">
     <h2>The Battle Begins: Choosing the Right Hero</h2>
-    <p class="lead">In Mobile Legends: Bang Bang, choosing a hero can shape a match before the first minion appears. With more than a hundred heroes available, players must weigh damage, survivability, team roles, and the possibility that an opponent will ban their preferred pick. The obvious question is whether the heroes who win the most are also the heroes players should fear—or choose—the most.</p>
+    <p class="lead">In Mobile Legends: Bang Bang, choosing a hero can shape a match before the first minion appears. With more than a hundred heroes available, players must weigh damage, survivability, team roles, and the possibility that an opponent will ban their preferred pick. The obvious question is whether the heroes who win the most are also the heroes players should fear or choose the most.</p>
     <p>Win rate offers one answer, but not the whole story. Pick rate shows which heroes players select, while ban rate reveals which heroes teams would rather keep out of the match. These measures can point in different directions. A hero can win consistently but rarely appear, or attract bans even when their win rate is not the highest.</p>
-    <p>This project examines statistics for 133 heroes from a ranked-data snapshot collected on <strong>October 25, 2026</strong>. It compares win rate, pick rate, and ban rate, then combines them into a custom measure called the META Score. The goal is not to declare one universally best hero. It is to understand why different heroes attract attention—and what those numbers can tell players making their next pick.</p>
+    <p>This project examines statistics for 133 heroes from a ranked-data snapshot collected on <strong>October 25, 2026</strong>. It compares win rate, pick rate, and ban rate, then combines them into a custom measure called the META Score. The goal is not to declare one universally best hero. It is to understand why different heroes attract attention and what those numbers can tell players making their next pick.</p>
     <p>New players can start with <a href="https://www.youtube.com/watch?v=9gcUzd7qFig" target="_blank" rel="noopener">Kazuki Official’s Mobile Legends beginner guide</a>, which introduces the basic flow of the game.</p>
   </section>
 
@@ -103,58 +88,33 @@ th,td{padding:8px 6px}
       <li><strong>Support:</strong> helps allies through healing, shields, buffs, vision, or crowd control.</li>
     </ul>
     <p>Some heroes have more than one listed role, and their exact job can change with the team composition. A Google Play guide to <a href="https://play.google.com/store/apps/editorial?hl=en_US&amp;id=mc_editorialevergreen_post_install_mobile_legends_roles_fcp" target="_blank" rel="noopener">MLBB hero roles</a> provides a useful overview.</p>
-    <p>The <strong>meta</strong>—short for metagame—describes the strategies and hero choices that players believe give them the best chance to win at a particular time. It is not fixed. Developers can strengthen a hero with a buff, reduce a hero’s power with a nerf, or rework abilities altogether. Players then adapt their picks, bans, and team compositions.</p>
+    <p>The <strong>meta</strong>, short for metagame, describes the strategies and hero choices that players believe give them the best chance to win at a particular time. It is not fixed. Developers can strengthen a hero with a buff, reduce a hero’s power with a nerf, or rework abilities altogether. Players then adapt their picks, bans, and team compositions.</p>
     <p>During the draft phase, teams ban selected heroes before choosing their own. A high ban rate can therefore signal that players see a hero as disruptive, difficult to counter, or simply too dangerous to leave available. It measures draft pressure, not guaranteed match success.</p>
   </section>
 
   <section class="section" id="featured-heroes">
     <h2>Meet the Five Featured Heroes</h2>
-    <p>Before comparing their statistics, it helps to understand what each hero brings to a team. Difficulty and speed below are practical, relative descriptions of their kits—not official ratings. Range refers to their usual basic-attack or engagement distance, since some skills can reach farther.</p>
-
+    <p>Before comparing their statistics, it helps to understand what each hero brings to a team. Difficulty and speed below are practical, relative descriptions of their kits, not official ratings. Range refers to their usual basic-attack or engagement distance, since some skills can reach farther.</p>
     <div class="hero-grid">
       <article class="hero-profile">
         <img src="https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_29fa60e268304ff61fce131a158e0ad2.png" alt="Belerick hero artwork">
-        <div>
-          <h3>Belerick</h3>
-          <p>A durable nature-themed frontliner who punishes attackers with thorns, heals himself, and taunts enemies to protect his team.</p>
-          <p class="stats"><strong>Role:</strong> Tank · <strong>Difficulty:</strong> Easy · <strong>Range:</strong> Melee · <strong>Speed:</strong> Moderate, with a short movement-speed boost.</p>
-        </div>
+        <div><h3>Belerick</h3><p>A durable nature-themed frontliner who punishes attackers with thorns, heals himself, and taunts enemies to protect his team.</p><p class="stats"><strong>Role:</strong> Tank · <strong>Difficulty:</strong> Easy · <strong>Range:</strong> Melee · <strong>Speed:</strong> Moderate, with a short movement-speed boost.</p></div>
       </article>
-
       <article class="hero-profile">
         <img src="https://sultra.disway.id/upload/large/f56a6c47c0bbe332b3704dc325c73f07.jpg" alt="Obsidia hero artwork">
-        <div>
-          <h3>Obsidia</h3>
-          <p>A ranged damage dealer who builds Bone Shards while fighting and uses mobility, a tether, and a shield to stay active in skirmishes.</p>
-          <p class="stats"><strong>Role:</strong> Marksman · <strong>Difficulty:</strong> Moderate · <strong>Range:</strong> High-range · <strong>Speed:</strong> Moderate, with a brief high-speed reposition.</p>
-        </div>
+        <div><h3>Obsidia</h3><p>A ranged damage dealer who builds Bone Shards while fighting and uses mobility, a tether, and a shield to stay active in skirmishes.</p><p class="stats"><strong>Role:</strong> Marksman · <strong>Difficulty:</strong> Moderate · <strong>Range:</strong> High-range · <strong>Speed:</strong> Moderate, with a brief high-speed reposition.</p></div>
       </article>
-
       <article class="hero-profile">
         <img src="https://pbs.twimg.com/media/HCzak_paMAA1tmt.jpg" alt="Hirara hero artwork">
-        <div>
-          <h3>Hirara</h3>
-          <p>A mobile assassin who combines her twin fans to unleash combo attacks and dash through fights to reach priority targets.</p>
-          <p class="stats"><strong>Role:</strong> Assassin · <strong>Difficulty:</strong> Hard · <strong>Range:</strong> Short-to-mid-range · <strong>Speed:</strong> Very fast and highly mobile.</p>
-        </div>
+        <div><h3>Hirara</h3><p>A mobile assassin who combines her twin fans to unleash combo attacks and dash through fights to reach priority targets.</p><p class="stats"><strong>Role:</strong> Assassin · <strong>Difficulty:</strong> Hard · <strong>Range:</strong> Short-to-mid-range · <strong>Speed:</strong> Very fast and highly mobile.</p></div>
       </article>
-
       <article class="hero-profile">
         <img src="https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage/100_087f15d931d74f75b577f5aff372ce25.png" alt="Masha hero artwork">
-        <div>
-          <h3>Masha</h3>
-          <p>A close-combat bruiser who relies on multiple health bars, powerful attacks, and a Feral state that improves her chase and fighting power.</p>
-          <p class="stats"><strong>Role:</strong> Fighter / Tank · <strong>Difficulty:</strong> Moderate · <strong>Range:</strong> Melee · <strong>Speed:</strong> Fast when engaging or chasing.</p>
-        </div>
+        <div><h3>Masha</h3><p>A close-combat bruiser who relies on multiple health bars, powerful attacks, and a Feral state that improves her chase and fighting power.</p><p class="stats"><strong>Role:</strong> Fighter / Tank · <strong>Difficulty:</strong> Moderate · <strong>Range:</strong> Melee · <strong>Speed:</strong> Fast when engaging or chasing.</p></div>
       </article>
-
       <article class="hero-profile">
         <img src="https://static-cdn.manabuy.com/codex/mlbb-single-hero-batch1-20260616/miya-mlbb-gold-lane-guide_official_100_f6d3f7f102e1f0fb9dc92b971d1128ec_17d0b6a222_17d0b6a222.webp" alt="Miya hero artwork">
-        <div>
-          <h3>Miya</h3>
-          <p>A traditional back-line marksman who builds attack speed and deals sustained damage with repeated bow attacks.</p>
-          <p class="stats"><strong>Role:</strong> Marksman · <strong>Difficulty:</strong> Easy · <strong>Range:</strong> High-range · <strong>Speed:</strong> Moderate, with attack-speed scaling and an escape tool.</p>
-        </div>
+        <div><h3>Miya</h3><p>A traditional back-line marksman who builds attack speed and deals sustained damage with repeated bow attacks.</p><p class="stats"><strong>Role:</strong> Marksman · <strong>Difficulty:</strong> Easy · <strong>Range:</strong> High-range · <strong>Speed:</strong> Moderate, with attack-speed scaling and an escape tool.</p></div>
       </article>
     </div>
     <p class="small">Hero roles and skill descriptions are based on Mobile Legends hero information; difficulty and speed labels are simplified gameplay assessments for this project.</p>
@@ -173,8 +133,8 @@ th,td{padding:8px 6px}
 
   <section class="section" id="method">
     <h2>What the Numbers Measure</h2>
-    <p>The dataset contains one row for each of 133 heroes. The snapshot was collected on October 25, 2026, and represents a particular moment in ranked play—not a live ranking and not a record of every match ever played. The Kaggle citation identifies <strong>Mohammad Farid Hendianto</strong> as the dataset author; the account slug in the URL is not the author credit.</p>
-    <p><strong>Win rate</strong> is the percentage of matches won when a hero is played. <strong>Pick rate</strong> measures how often players select that hero. <strong>Ban rate</strong> measures how often the hero is removed during drafting. Pick and ban rates can reflect popularity, perceived threat, role needs, and player habits—not just raw power.</p>
+    <p>The dataset contains one row for each of 133 heroes. The snapshot was collected on October 25, 2026, and represents a particular moment in ranked play, not a live ranking and not a record of every match ever played. The Kaggle citation identifies <strong>Mohammad Farid Hendianto</strong> as the dataset author; the account slug in the URL is not the author credit.</p>
+    <p><strong>Win rate</strong> is the percentage of matches won when a hero is played. <strong>Pick rate</strong> measures how often players select that hero. <strong>Ban rate</strong> measures how often the hero is removed during drafting. Pick and ban rates can reflect popularity, perceived threat, role needs, and player habits, not just raw power.</p>
     <h3>A custom measure: the META Score</h3>
     <p>To compare these dimensions, this project calculates a META Score using the following formula:</p>
     <div class="formula">META Score = (Win Rate − 45) × Pick Rate + (0.5 × Ban Rate)</div>
@@ -193,7 +153,7 @@ th,td{padding:8px 6px}
     <div class="bar-row"><span>Belerick</span><div class="bar-track"><div class="bar" style="width:52.05%"></div></div><strong>52.05%</strong></div>
     <div class="bar-row"><span>Eudora</span><div class="bar-track"><div class="bar" style="width:50.66%"></div></div><strong>50.66%</strong></div>
     <div class="bar-row"><span>Miya</span><div class="bar-track"><div class="bar" style="width:49.71%"></div></div><strong>49.71%</strong></div>
-    <p class="small">Bars are scaled to a 0–100% range. This compact comparison is a project-made visualization, not a Datawrapper chart.</p>
+    <p class="small">Bars are scaled to a 0 to 100% range. This compact comparison is a project-made visualization, not a Datawrapper chart.</p>
   </section>
 
   <section class="section" id="picks">
@@ -203,7 +163,7 @@ th,td{padding:8px 6px}
       <p class="chart-caption">Pick rate plotted against META Score.</p>
     </div>
     <p>Pick rate offers a window into player behavior. Some heroes are selected because they are flexible, familiar, easy to learn, or popular in the current conversation around the game. Others may be powerful but require more practice, a specific team composition, or a favorable matchup.</p>
-    <p>Obsidia has the highest pick rate in this snapshot at 2.51%, narrowly ahead of Hanabi at 2.49% and Miya at 2.42%. Obsidia also has a 53.49% win rate and a META Score of 40.28. Her position suggests that popularity and strong performance can overlap—but one does not automatically explain the other.</p>
+    <p>Obsidia has the highest pick rate in this snapshot at 2.51%, narrowly ahead of Hanabi at 2.49% and Miya at 2.42%. Obsidia also has a 53.49% win rate and a META Score of 40.28. Her position suggests that popularity and strong performance can overlap, but one does not automatically explain the other.</p>
     <div class="clear"></div>
     <div class="hero-advice">
       <h3>A practical reminder: choose a hero you can play well</h3>
@@ -233,7 +193,7 @@ th,td{padding:8px 6px}
         <tr><td><strong>Obsidia</strong></td><td>53.49%</td><td>2.51%</td><td>37.95%</td><td>40.28</td></tr>
         <tr><td><strong>Masha</strong></td><td><strong>60.84%</strong></td><td>0.53%</td><td>37.13%</td><td>26.96</td></tr>
         <tr><td><strong>Miya</strong></td><td>49.71%</td><td>2.42%</td><td>5.58%</td><td>14.19</td></tr>
-        <tr><td><strong>Hirara</strong></td><td>—</td><td>—</td><td><strong>67.78%</strong></td><td>—</td></tr>
+        <tr><td><strong>Hirara</strong></td><td>-</td><td>-</td><td><strong>67.78%</strong></td><td>-</td></tr>
       </tbody>
     </table>
     <p>Belerick has the highest META Score among the heroes with a complete score in this comparison, narrowly ahead of Obsidia. Obsidia combines the strongest pick rate with a strong win rate. Masha is the clear win-rate leader but appears in relatively few matches. Miya is frequently picked but has a low ban rate. Hirara has the highest ban rate in the dataset at 67.78%; the other cells are left blank because those figures were not included in the supplied snapshot.</p>
@@ -269,7 +229,7 @@ th,td{padding:8px 6px}
         <div class="clear"></div>
       </div>
       <div class="event">
-        <strong>October 15–24, 2026 · Advanced Server testing</strong>
+        <strong>October 15 to 24, 2026 · Advanced Server testing</strong>
         <p>Subsequent test-server notes included further hero adjustments, including a Belerick buff in the October 15 test build and additional changes in later October builds. These were Advanced Server changes, not automatically live-server changes. They are included as evidence that balance work continued, not as changes that can be assumed to have affected the October 25 ranked snapshot.</p>
       </div>
       <div class="event">
@@ -280,49 +240,49 @@ th,td{padding:8px 6px}
     <p>Patch notes help explain why a meta is temporary. A buff can make an overlooked hero more attractive; a nerf can reduce a hero’s damage without making that hero irrelevant. Players also need time to adapt, discover counters, and decide whether a change matters in real matches.</p>
   </section>
 
+  <section class="section" id="player-experience">
+    <h2>What the Meta Looks Like From My Ranked Games</h2>
+    <p>Alongside the dataset, my own ranked experience gives another perspective on why certain heroes feel especially valuable. I currently play in Mythical Immortal, at around 47 stars. At this level, small differences in survivability, timing, and team-fight control can have a noticeable effect on whether a pick feels reliable.</p>
+    <p>I recently started playing Obsidia and Belerick more often, and my ranked win rate began improving. Obsidia became much more comfortable after her Ultimate was changed to grant a shield when it hits an enemy. That extra protection helps me stay alive during fights and contribute damage without feeling that I will be eliminated immediately. Her buff did not simply make her stronger on paper; it made her feel safer to play while still helping the team.</p>
+    <p>Belerick has been valuable for a different reason. His healing, movement-speed boost, and taunt abilities let me close the distance, gather enemies, and start fights on our terms. When the opposing team commits to attacking him, his durability and crowd control can create an opening for teammates to follow up. In my matches, he often feels difficult to remove before he has already disrupted the enemy formation.</p>
+    <p>I also feel that the nerfs to Miya and Hanabi, alongside Obsidia’s survivability buff, have helped leave Obsidia as one of the more attractive marksman choices. Belerick, meanwhile, can feel unusually difficult to punish because his durability and sustain give opponents limited time to take him down. These are my observations from ranked play, not proof that the changes alone caused the wider meta to shift. They do, however, help explain why the statistical patterns can feel meaningful in actual matches.</p>
+  </section>
+
   <section class="section" id="takeaways">
     <h2>What Should Players Actually Look For?</h2>
     <p>The October 25 data points to three practical lessons. First, do not judge a hero by win rate alone: Masha’s high win rate and low pick rate tell a different story from Obsidia’s high pick rate and strong overall score. Second, pay attention to bans: Belerick and Eudora show how a hero can exert draft pressure even without leading the win-rate rankings. Third, choose a hero that fits the role your team needs and that you can execute consistently.</p>
     <p>For players trying to improve, the best decision is not always to copy the most-banned or highest-scoring hero. Learn a small pool of heroes, understand their strengths and weaknesses, and consider how they fit the team. Statistics can help narrow the choices, but practice and teamwork determine what happens once the match begins.</p>
-    <h3>The limits of this investigation</h3>
-    <p>This project uses one historical snapshot, aggregate hero statistics, and a custom META Score. It does not isolate rank, player experience, role, team composition, or match-by-match outcomes. It also cannot establish cause and effect between a patch and a hero’s performance. A longer study with repeated snapshots and rank-specific data would be needed to answer those questions more confidently.</p>
-    <p>The meta is not a permanent list of winners. It is a moving conversation between developers and players—and every patch gives that conversation another chance to change.</p>
+    <h3>What further evidence tells us</h3>
+    <p>Rank-specific statistics make it possible to investigate whether a hero performs differently as players become more experienced. Current ranked trackers based on Moonton’s published statistics let readers filter win, pick, and ban rates by rank and time period. For example, Belerick’s current Mythic figures can be compared with his all-ranks figures, while hero matchup data can identify opponents that perform particularly well against him. These tools add the rank and counter-pick context that the October 25 all-ranks snapshot does not contain.</p>
+    <p>Patch histories also let us compare balance changes with later ranked trends. Obsidia’s August 2026 adjustment replaced the attack-speed bonus on her Ultimate with a shield, specifically to improve survivability. Later official-server patch notes listed nerfs for Miya and Hanabi. Those changes line up with the experience described above, but a before-and-after comparison across multiple ranks and enough matches is needed before attributing a shift in hero performance to any single patch.</p>
+    <p>Finally, professional esports drafts provide a useful comparison with ranked solo queue. Professional teams can coordinate counters and team compositions in ways that ordinary ranked groups often cannot. Comparing tournament pick and ban patterns with rank-filtered statistics can therefore reveal whether a hero is strong because of individual performance, team coordination, or draft pressure. The meta is not a permanent list of winners; it changes as developers adjust heroes and players learn how to respond.</p>
   </section>
 
   <section class="section" id="sources">
     <h2>Sources and Further Reading</h2>
-    <p class="small">The first eight sources below are external background or reporting sources. The Kaggle dataset and Datawrapper visualizations are listed separately as project materials and are not counted toward the eight-source requirement.</p>
+    <p>These sources provide background on hero roles, ranked statistics, hero abilities, patch changes, and the difference between ranked and professional play. The dataset, charts, and data diary are included here as project materials.</p>
     <ol class="sources">
-      <li><a href="https://www.youtube.com/watch?v=9gcUzd7qFig" target="_blank" rel="noopener">Kazuki Official. “Mobile Legends Beginner Guide 2026.”</a> Beginner overview video.</li>
-      <li><a href="https://play.google.com/store/apps/editorial?hl=en_US&amp;id=mc_editorialevergreen_post_install_mobile_legends_roles_fcp" target="_blank" rel="noopener">Google Play. “Hero roles for Mobile Legends: Bang Bang.”</a> Role descriptions and basic play approaches.</li>
-      <li><a href="https://metammo.com/mobile-legends-guide/guides/best-heroes-for-beginners" target="_blank" rel="noopener">METAMMO. “Best MLBB Heroes for Beginners (2026).”</a> October 2026 discussion of ease of use and learning fundamentals.</li>
-      <li><a href="https://www.mlbb.wiki/wiki/statistics" target="_blank" rel="noopener">MLBB Wiki. “Hero Statistics.”</a> Rank-filtered win, pick, and ban statistics; current data, not the October snapshot.</li>
-      <li><a href="https://mlbb.io/en/patch-notes" target="_blank" rel="noopener">MLBB.io. “Mobile Legends Patch Notes.”</a> Patch archive, including September 16 and October 14, 2026 original-server updates.</li>
-      <li><a href="https://liquipedia.net/mobilelegends/Patch_2.2.16a" target="_blank" rel="noopener">Liquipedia. “Patch 2.2.16a.”</a> October 14, 2026 patch details and hero adjustments.</li>
-      <li><a href="https://mltv.gg/news/mlbb-game-update" target="_blank" rel="noopener">MLTV. “MLBB Season 42 reshapes the battlefield with Patch 2.2.16.”</a> September 2026 context on the anniversary update and balance changes.</li>
-      <li><a href="https://esports.gg/guides/mobile-legends-bang-bang/advanced-server-patch-2-3-36-notes/" target="_blank" rel="noopener">Esports.gg. “Advanced Server Patch 2.3.36 Notes.”</a> Example of later experimental balance changes; Advanced Server notes should not be confused with live-server updates.</li>
-    </ol>
-
-    <h3>Project data and visualizations (not counted toward the eight-source requirement)</h3>
-    <ol class="sources">
-      <li>Hendianto, Mohammad Farid. <em>MLBB Ranking – Heroes and Gameplay Insights</em>. Kaggle, 2026. <a href="https://doi.org/10.34740/KAGGLE/DSV/19637044" target="_blank" rel="noopener">https://doi.org/10.34740/KAGGLE/DSV/19637044</a>. Dataset snapshot collected October 25, 2026.</li>
+      <li><a href="https://www.mobilelegends.com/en/hero" target="_blank" rel="noopener">Moonton. Mobile Legends: Bang Bang Official Hero Information.</a> Official descriptions of hero roles, abilities, and current skill effects, including Obsidia.</li>
+      <li><a href="https://www.youtube.com/watch?v=w3Bxeo_Nsx4" target="_blank" rel="noopener">MLBB Official Discord. “Official Server Version 2.1.95, Additional Balance Changes.”</a> Video covering the Obsidia buff.</li>
+      <li><a href="https://mlbbhub.com/patch-notes/original/2.1.95a" target="_blank" rel="noopener">MLBBHub. “Patch 2.1.95a Notes.”</a> Details Obsidia’s August 25, 2026 adjustment, including the Ultimate shield that replaced its attack-speed bonus.</li>
+      <li><a href="https://www.youtube.com/watch?v=4sP_QD4zOUU" target="_blank" rel="noopener">MLBB Official Discord. “Official Server Patch Notes 2.2.16.”</a> Video covering the September 2026 original-server changes, including nerfs to Miya and Hanabi.</li>
+      <li><a href="https://mlbb.io/en/patch-notes" target="_blank" rel="noopener">MLBB.io. “Mobile Legends Patch Notes.”</a> Searchable patch archive for original-server balance changes, including the October 2026 Eudora adjustment.</li>
+      <li><a href="https://www.mlbb.wiki/wiki/statistics" target="_blank" rel="noopener">MLBB Wiki. “Hero Statistics.”</a> Rank-filtered win, pick, and ban rates with seven-day changes and 30-day trends.</li>
+      <li><a href="https://metammo.com/mobile-legends-guide/meta" target="_blank" rel="noopener">METAMMO. “MLBB Ranked Meta: Win, Pick and Ban Rates.”</a> Daily statistics based on Moonton’s published ranked data, with filters for rank, role, and time period.</li>
+      <li><a href="https://metammo.com/mobile-legends-guide/heroes/belerick" target="_blank" rel="noopener">METAMMO. “Belerick: Skills, Role and Counters.”</a> Explains Belerick’s healing, movement-speed boost, taunt abilities, ranked performance, and matchup counters.</li>
+      <li><a href="https://mlbbnexus.com/how-it-works" target="_blank" rel="noopener">MLBB Nexus. “How It Works.”</a> Explains how rank-specific statistics, matchups, team synergies, and historical trends are collected and calculated.</li>
+      <li><a href="https://www.youtube.com/watch?v=9gcUzd7qFig" target="_blank" rel="noopener">Kazuki Official. “Mobile Legends Beginner Guide 2026.”</a> Video introduction to the game and its basic mechanics.</li>
+      <li><a href="https://play.google.com/store/apps/editorial?hl=en_US&amp;id=mc_editorialevergreen_post_install_mobile_legends_roles_fcp" target="_blank" rel="noopener">Google Play. “Hero Roles for Mobile Legends: Bang Bang.”</a> Overview of the main team roles.</li>
+      <li><a href="https://metammo.com/mobile-legends-guide/guides/best-heroes-for-beginners" target="_blank" rel="noopener">METAMMO. “Best MLBB Heroes for Beginners.”</a> Discusses hero difficulty and learning the game's fundamentals.</li>
+      <li><a href="https://www.kaggle.com/datasets/mohammadfaridhendianto/mlbb-ranking-heroes-and-gameplay-insights" target="_blank" rel="noopener">Hendianto, Mohammad Farid. <em>MLBB Ranking: Heroes and Gameplay Insights</em>. Kaggle, 2026.</a> Dataset used for the October 25, 2026 statistical snapshot. <a href="https://doi.org/10.34740/KAGGLE/DSV/19637044" target="_blank" rel="noopener">Dataset DOI</a>.</li>
       <li><a href="https://datawrapper.dwcdn.net/HaqwT/2/" target="_blank" rel="noopener">Datawrapper: Win Rate vs. META Score</a>.</li>
       <li><a href="https://datawrapper.dwcdn.net/btw4E/2/" target="_blank" rel="noopener">Datawrapper: Pick Rate vs. META Score</a>.</li>
       <li><a href="https://datawrapper.dwcdn.net/CCTFD/1/" target="_blank" rel="noopener">Datawrapper: Ban Rate vs. META Score</a>.</li>
+      <li><a href="https://docs.google.com/document/d/1lK2en1-S72CJvAXaEyM8jjCnzh4PxTq6rrESZoOsSr4/edit?tab=t.0" target="_blank" rel="noopener">My Data Diary.</a> Project notes and research diary.</li>
     </ol>
-
-    <h3>Featured hero information and artwork</h3>
-    <ol class="sources">
-      <li><a href="https://mlbb.io/en/hero/belerick" target="_blank" rel="noopener">Belerick hero guide</a> and <a href="https://mlbbhub.com/heroes/belerick" target="_blank" rel="noopener">Belerick artwork and guide</a>.</li>
-      <li><a href="https://www.mobilelegends.com/en/hero/80" target="_blank" rel="noopener">Mobile Legends official hero information for Obsidia and Hirara</a>; <a href="https://sultra.disway.id/lifestyle/read/1466/update-mlbb-project-next-2025-hadirkan-4-map-baru-dan-hero-marksman-obsidia-jangan-sampai-terlewat" target="_blank" rel="noopener">Obsidia artwork source</a>.</li>
-      <li><a href="https://www.youtube.com/watch?v=glz0ubRP59g" target="_blank" rel="noopener">Mobile Legends official Masha Hero Spotlight</a> and <a href="https://mlbbhub.com/heroes/masha" target="_blank" rel="noopener">Masha artwork source</a>.</li>
-      <li><a href="https://www.mlbb.io/en/hero/miya" target="_blank" rel="noopener">Miya hero guide</a> and <a href="https://manabuy.com/blog/mobile-legends-bang-bang/miya-mlbb-gold-lane-guide" target="_blank" rel="noopener">Miya artwork source</a>.</li>
-      <li><a href="https://www.youtube.com/watch?v=OLndxtM4m0U" target="_blank" rel="noopener">Mobile Legends official Hirara Hero Spotlight</a>; <a href="https://www.dearplayers.com/en-US/updates/mobile-legends-bang-bang/2030237864727040367" target="_blank" rel="noopener">Hirara artwork source</a>.</li>
-    </ol>
-    <p class="small">Hero artwork belongs to its respective rights holders and is included here for educational, non-commercial project presentation.</p>
+    <p class="small">Hero artwork belongs to its respective rights holders and is included for educational, non-commercial project presentation.</p>
   </section>
-
-  <footer>Mobile Legends: Bang Bang · Historical ranked-data snapshot · October 25, 2026</footer>
+  <footer>Mobile Legends: Bang Bang · Page updated December 16, 2026 · Ranked-data snapshot collected October 25, 2026</footer>
 </main>
 </body>
 </html>
